@@ -47,110 +47,138 @@ import {
 import dashboardImg from "@assets/image_1771917310056.png";
 import notesImg from "@/assets/images/notes-mockup.png";
 
-function AIBackgroundEffect() {
+function AiTechBackground() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const mouseRef = useRef({ x: -1000, y: -1000 });
-  const particlesRef = useRef<Array<{ x: number; y: number; vx: number; vy: number; size: number; opacity: number }>>([]);
+  const glowRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const mouseRef = useRef({ x: -9999, y: -9999 });
+  const smoothMouseRef = useRef({ x: -9999, y: -9999 });
   const animFrameRef = useRef<number>(0);
+  const nodesRef = useRef<Array<{ baseX: number; baseY: number; phase: number; speed: number }>>([]);
+  const isMobileRef = useRef(false);
+  const reducedMotionRef = useRef(false);
 
   useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    reducedMotionRef.current = mq.matches;
+    const handler = (e: MediaQueryListEvent) => { reducedMotionRef.current = e.matches; };
+    mq.addEventListener("change", handler);
+
+    isMobileRef.current = "ontouchstart" in window || window.innerWidth < 768;
+
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
     const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = document.documentElement.scrollHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      canvas.style.width = window.innerWidth + "px";
+      canvas.style.height = window.innerHeight + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      isMobileRef.current = "ontouchstart" in window || window.innerWidth < 768;
     };
     resize();
 
-    const PARTICLE_COUNT = 60;
-    const CONNECTION_DIST = 150;
-    const MOUSE_RADIUS = 200;
+    const NODE_COUNT = 8;
+    const NODE_RADIUS = 220;
+    const LINE_OPACITY = 0.08;
+    const NODE_OPACITY = 0.12;
 
-    if (particlesRef.current.length === 0) {
-      for (let i = 0; i < PARTICLE_COUNT; i++) {
-        particlesRef.current.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          vx: (Math.random() - 0.5) * 0.3,
-          vy: (Math.random() - 0.5) * 0.3,
-          size: Math.random() * 2 + 1,
-          opacity: Math.random() * 0.3 + 0.1,
+    if (nodesRef.current.length === 0) {
+      for (let i = 0; i < NODE_COUNT; i++) {
+        const angle = (Math.PI * 2 * i) / NODE_COUNT;
+        nodesRef.current.push({
+          baseX: Math.cos(angle) * (NODE_RADIUS * 0.6),
+          baseY: Math.sin(angle) * (NODE_RADIUS * 0.6),
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.3 + Math.random() * 0.4,
         });
       }
     }
 
+    let time = 0;
+
     const draw = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const particles = particlesRef.current;
-      const mouse = mouseRef.current;
-
-      for (const p of particles) {
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-
-        const dx = mouse.x - p.x;
-        const dy = mouse.y - p.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < MOUSE_RADIUS) {
-          const force = (MOUSE_RADIUS - dist) / MOUSE_RADIUS;
-          p.x -= dx * force * 0.02;
-          p.y -= dy * force * 0.02;
-        }
+      if (reducedMotionRef.current || isMobileRef.current) {
+        cancelAnimationFrame(animFrameRef.current);
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        return;
       }
 
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
+      time += 0.016;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      const sm = smoothMouseRef.current;
+      const m = mouseRef.current;
+      sm.x += (m.x - sm.x) * 0.08;
+      sm.y += (m.y - sm.y) * 0.08;
+
+      if (glowRef.current) {
+        glowRef.current.style.transform = `translate(${sm.x - 300}px, ${sm.y - 300}px)`;
+      }
+
+      if (gridRef.current) {
+        const px = ((sm.x / w) - 0.5) * 8;
+        const py = ((sm.y / h) - 0.5) * 8;
+        gridRef.current.style.transform = `translate(${px}px, ${py}px)`;
+      }
+
+      const cx = sm.x;
+      const cy = sm.y;
+
+      if (cx < -1000) {
+        animFrameRef.current = requestAnimationFrame(draw);
+        return;
+      }
+
+      const positions: Array<{ x: number; y: number; pulse: number }> = [];
+      for (const node of nodesRef.current) {
+        const pulse = 0.7 + 0.3 * Math.sin(time * node.speed + node.phase);
+        const wobbleX = Math.sin(time * node.speed * 0.7 + node.phase) * 12;
+        const wobbleY = Math.cos(time * node.speed * 0.5 + node.phase + 1) * 12;
+        positions.push({
+          x: cx + node.baseX + wobbleX,
+          y: cy + node.baseY + wobbleY,
+          pulse,
+        });
+      }
+
+      for (let i = 0; i < positions.length; i++) {
+        for (let j = i + 1; j < positions.length; j++) {
+          const dx = positions[i].x - positions[j].x;
+          const dy = positions[i].y - positions[j].y;
           const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < CONNECTION_DIST) {
-            const opacity = (1 - dist / CONNECTION_DIST) * 0.12;
+          if (dist < NODE_RADIUS * 1.4) {
+            const fade = (1 - dist / (NODE_RADIUS * 1.4));
+            const avgPulse = (positions[i].pulse + positions[j].pulse) / 2;
             ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(45, 177, 166, ${opacity})`;
-            ctx.lineWidth = 0.5;
+            ctx.moveTo(positions[i].x, positions[i].y);
+            ctx.lineTo(positions[j].x, positions[j].y);
+            ctx.strokeStyle = `rgba(45, 177, 166, ${LINE_OPACITY * fade * avgPulse})`;
+            ctx.lineWidth = 0.6;
             ctx.stroke();
           }
         }
       }
 
-      for (const p of particles) {
-        const dx = mouse.x - p.x;
-        const dy = mouse.y - p.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < MOUSE_RADIUS * 1.5) {
-          const opacity = (1 - dist / (MOUSE_RADIUS * 1.5)) * 0.2;
-          ctx.beginPath();
-          ctx.moveTo(mouse.x, mouse.y);
-          ctx.lineTo(p.x, p.y);
-          ctx.strokeStyle = `rgba(254, 130, 31, ${opacity})`;
-          ctx.lineWidth = 0.5;
-          ctx.stroke();
-        }
-      }
-
-      for (const p of particles) {
+      for (const pos of positions) {
+        const r = 2 + pos.pulse * 1.5;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(45, 177, 166, ${p.opacity})`;
+        ctx.arc(pos.x, pos.y, r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(45, 63, 71, ${NODE_OPACITY * pos.pulse})`;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, r + 4, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(45, 177, 166, ${0.03 * pos.pulse})`;
         ctx.fill();
       }
-
-      ctx.beginPath();
-      ctx.arc(mouse.x, mouse.y, 4, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(254, 130, 31, 0.3)";
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(mouse.x, mouse.y, 20, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(254, 130, 31, 0.08)";
-      ctx.lineWidth = 1;
-      ctx.stroke();
 
       animFrameRef.current = requestAnimationFrame(draw);
     };
@@ -158,29 +186,58 @@ function AIBackgroundEffect() {
     draw();
 
     const onMouseMove = (e: MouseEvent) => {
-      mouseRef.current = { x: e.pageX, y: e.pageY };
+      mouseRef.current = { x: e.clientX, y: e.clientY };
     };
 
-    const resizeObserver = new ResizeObserver(() => resize());
-    resizeObserver.observe(document.body);
-
-    window.addEventListener("mousemove", onMouseMove);
+    window.addEventListener("mousemove", onMouseMove, { passive: true });
     window.addEventListener("resize", resize);
 
     return () => {
       cancelAnimationFrame(animFrameRef.current);
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("resize", resize);
-      resizeObserver.disconnect();
+      mq.removeEventListener("change", handler);
     };
   }, []);
 
   return (
-    <canvas
-      ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-0"
-      style={{ width: "100%", height: "100%" }}
-    />
+    <div ref={containerRef} className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+      <div
+        ref={gridRef}
+        className="absolute -inset-4"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle, rgba(45,177,166,0.06) 1px, transparent 1px)",
+          backgroundSize: "32px 32px",
+        }}
+      />
+      <div
+        ref={glowRef}
+        className="absolute w-[600px] h-[600px] rounded-full will-change-transform"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(45,177,166,0.07) 0%, rgba(45,177,166,0.03) 30%, transparent 70%)",
+          filter: "blur(40px)",
+          transform: "translate(-9999px, -9999px)",
+        }}
+      />
+      <div
+        className="absolute w-[300px] h-[300px] rounded-full will-change-transform"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(254,130,31,0.04) 0%, transparent 70%)",
+          filter: "blur(50px)",
+          top: "30%",
+          left: "60%",
+          animation: "float-accent 8s ease-in-out infinite",
+        }}
+      />
+      <canvas
+        ref={canvasRef}
+        className="absolute inset-0"
+        style={{ width: "100%", height: "100%" }}
+      />
+    </div>
   );
 }
 
@@ -279,11 +336,11 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background font-sans text-foreground selection:bg-primary selection:text-white relative">
-      <AIBackgroundEffect />
+      <AiTechBackground />
       {/* NAVIGATION */}
       <nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled ? "bg-white/90 backdrop-blur-md shadow-sm border-b border-gray-100" : "bg-transparent"
+          isScrolled ? "bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100" : "bg-transparent"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

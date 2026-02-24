@@ -87,3 +87,8 @@
     @apply font-heading tracking-tight;
   }
 }
+
+@keyframes float-accent {
+  0%, 100% { transform: translate(0, 0); opacity: 0.6; }
+  50% { transform: translate(-30px, 20px); opacity: 1; }
+}

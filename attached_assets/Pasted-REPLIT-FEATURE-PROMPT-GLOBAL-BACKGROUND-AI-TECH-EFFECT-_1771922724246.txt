@@ -1,0 +1,90 @@
+REPLIT FEATURE PROMPT (GLOBAL BACKGROUND AI TECH EFFECT — CURSOR REACTIVE)
+PROJECT: SYAN EXAMS Landing Page
+TASK: Add a subtle “AI Tech” animated background effect across the ENTIRE landing page that reacts to cursor movement.
+
+ABSOLUTE RULES:
+1) Do NOT change any existing UI/UX layout, spacing, colors, typography, sections, or content.
+2) Additive change ONLY: create a new background component + minimal wiring in the root layout.
+3) Effect must be subtle, premium, and must NOT reduce readability.
+4) Must be performant (no heavy libs), responsive, and automatically disable/reduce on mobile + prefers-reduced-motion.
+
+====================================================
+BRAND COLORS (USE ONLY THESE TINTS)
+====================================================
+SYAN Teal:    #2DB1A6 (primary glow / lines)
+SYAN Orange:  #FE821F (secondary glow / highlight)
+Charcoal:     #2D3F47 (very subtle nodes)
+Background:   #FFFFFF
+
+====================================================
+DESIRED VISUAL EFFECT (AI TECH BACKGROUND)
+====================================================
+Create a fixed, full-page background layer behind all content:
+- Very light “tech grid / network” effect:
+  A) faint dotted grid (low opacity)
+  B) soft gradient glow following cursor (Teal glow, occasional Orange accent)
+  C) a few floating nodes + connecting lines near cursor (very subtle)
+  D) parallax movement: background shifts slightly with cursor position
+- Must feel like “futuristic medical AI interface” but clean and minimal.
+
+IMPORTANT: Content must remain readable.
+- Set opacity extremely low (e.g., 0.05–0.12 depending on element).
+- Use blur on glows.
+- Do not use bright colors or large shapes.
+
+====================================================
+INTERACTION BEHAVIOR
+====================================================
+1) Cursor tracking:
+- Track mouse position (x,y) on the page.
+- Move a radial glow center toward cursor with easing (requestAnimationFrame).
+- Slightly shift grid background position based on cursor offset for parallax.
+
+2) Animation:
+- Subtle pulsing of 6–10 nodes (scale/opacity).
+- Lines fade in/out softly; never distracting.
+
+3) Performance:
+- Use CSS + minimal canvas OR simple SVG; prefer Canvas for nodes/lines but keep it lightweight.
+- Use requestAnimationFrame throttling and only redraw when needed.
+- Avoid re-rendering React tree; effect should update via refs.
+
+4) Accessibility:
+- If user has prefers-reduced-motion: disable animations and keep only static faint grid.
+- On mobile/touch devices: disable cursor follow; show static faint gradient only.
+- Ensure pointer events are disabled on the background layer so it never blocks clicks.
+
+====================================================
+IMPLEMENTATION REQUIREMENTS (REPLIT / REACT)
+====================================================
+- Create a new component: <AiTechBackground />
+- Place it once in the root landing page wrapper (App layout) as:
+  - position: fixed; inset: 0; z-index: 0; pointer-events: none;
+- Ensure main content wrapper has z-index above background (e.g., relative z-10).
+
+BACKGROUND LAYERS (RECOMMENDED)
+Layer 1 (CSS): subtle dotted grid
+- background-image: radial-gradient(...) or repeating-linear-gradient(...)
+- opacity: 0.06
+- slight parallax translate based on cursor
+
+Layer 2 (Glow): cursor-follow radial gradients
+- Use pseudo-elements or absolute divs with blur
+- Teal main glow + small Orange accent glow offset
+
+Layer 3 (Canvas or SVG): nodes + lines
+- 8 nodes around cursor within radius ~220px
+- Lines connect nearest neighbors
+- Low opacity; animate slowly
+
+====================================================
+OUTPUT REQUIREMENT
+====================================================
+Return ONLY:
+1) AiTechBackground.tsx (or .tsx component)
+2) Minimal wiring snippet showing where to import and place it (root layout)
+3) Minimal Tailwind/CSS additions if needed
+
+DO NOT modify any existing section components.
+DO NOT change brand colors.
+Ensure effect is subtle, premium, and does not distract from reading.
