@@ -45,7 +45,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import dashboardImg from "@assets/image_1771917310056.png";
-import heroHeartImg from "@assets/ChatGPT_Image_Feb_7,_2026,_12_43_49_AM_1771945785551.png";
+import heroBrainImg from "@assets/ChatGPT_Image_Feb_24,_2026,_08_59_16_PM_(1)_1771949845670.png";
 import notesImg from "@/assets/images/notes-mockup.png";
 
 interface Particle {
@@ -586,7 +586,7 @@ export default function Home() {
               </div>
             </motion.div>
 
-            {/* Right Visual — 3D Heart */}
+            {/* Right Visual — 3D Brain */}
             <motion.div 
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
@@ -636,10 +636,10 @@ export default function Home() {
                   <ellipse cx="260" cy="260" rx="230" ry="90" className="animate-orbit-3" stroke="url(#gold-grad-3)" strokeWidth="1" filter="url(#gold-glow)" />
                 </svg>
                 <img 
-                  src={heroHeartImg} 
-                  alt="SYAN MedTech 3D Heart" 
+                  src={heroBrainImg} 
+                  alt="SYAN MedTech 3D Brain" 
                   className="w-[260px] sm:w-[320px] md:w-[420px] lg:w-[520px] object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.15)] md:rotate-[-2deg] relative z-10"
-                  data-testid="img-hero-heart"
+                  data-testid="img-hero-brain"
                 />
               </div>
             </motion.div>
