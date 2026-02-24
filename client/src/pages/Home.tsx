@@ -1078,7 +1078,7 @@ export default function Home() {
         </div>
       </section>
       {/* SECTION 6: SOCIAL PROOF */}
-      <section className="py-24 bg-primary/5 border-y border-primary/10 relative overflow-hidden">
+      <section className="py-24 bg-primary/5 border-y border-primary/10 relative overflow-hidden mt-[-72px] mb-[-72px]">
         {/* Background decorative elements */}
         <div className="absolute top-0 right-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[80px] -z-10"></div>
         <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-secondary/10 rounded-full blur-[80px] -z-10"></div>
