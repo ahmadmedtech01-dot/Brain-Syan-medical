@@ -47,25 +47,32 @@ import {
 import dashboardImg from "@assets/image_1771917310056.png";
 import notesImg from "@/assets/images/notes-mockup.png";
 
+interface Particle {
+  x: number; y: number;
+  vx: number; vy: number;
+  size: number;
+  life: number; maxLife: number;
+  color: string;
+}
+
 function AiTechBackground() {
-  const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const mouseRef = useRef({ x: -9999, y: -9999 });
+  const prevMouseRef = useRef({ x: -9999, y: -9999 });
+  const animFrameRef = useRef<number>(0);
+  const particlesRef = useRef<Particle[]>([]);
+  const bgParticlesRef = useRef<Array<{ x: number; y: number; vx: number; vy: number; size: number; opacity: number; baseOpacity: number }>>([]);
   const glowRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
-  const mouseRef = useRef({ x: -9999, y: -9999 });
   const smoothMouseRef = useRef({ x: -9999, y: -9999 });
-  const animFrameRef = useRef<number>(0);
-  const nodesRef = useRef<Array<{ baseX: number; baseY: number; phase: number; speed: number }>>([]);
-  const isMobileRef = useRef(false);
-  const reducedMotionRef = useRef(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    reducedMotionRef.current = mq.matches;
-    const handler = (e: MediaQueryListEvent) => { reducedMotionRef.current = e.matches; };
-    mq.addEventListener("change", handler);
+    let reducedMotion = mq.matches;
+    const motionHandler = (e: MediaQueryListEvent) => { reducedMotion = e.matches; };
+    mq.addEventListener("change", motionHandler);
 
-    isMobileRef.current = "ontouchstart" in window || window.innerWidth < 768;
+    const isMobile = "ontouchstart" in window || window.innerWidth < 768;
 
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -79,105 +86,182 @@ function AiTechBackground() {
       canvas.style.width = window.innerWidth + "px";
       canvas.style.height = window.innerHeight + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      isMobileRef.current = "ontouchstart" in window || window.innerWidth < 768;
     };
     resize();
 
-    const NODE_COUNT = 8;
-    const NODE_RADIUS = 220;
-    const LINE_OPACITY = 0.08;
-    const NODE_OPACITY = 0.12;
+    const BG_COUNT = 50;
+    const CONNECTION_DIST = 160;
+    const MOUSE_ATTRACT = 280;
 
-    if (nodesRef.current.length === 0) {
-      for (let i = 0; i < NODE_COUNT; i++) {
-        const angle = (Math.PI * 2 * i) / NODE_COUNT;
-        nodesRef.current.push({
-          baseX: Math.cos(angle) * (NODE_RADIUS * 0.6),
-          baseY: Math.sin(angle) * (NODE_RADIUS * 0.6),
-          phase: Math.random() * Math.PI * 2,
-          speed: 0.3 + Math.random() * 0.4,
+    if (bgParticlesRef.current.length === 0) {
+      for (let i = 0; i < BG_COUNT; i++) {
+        const baseOp = 0.08 + Math.random() * 0.14;
+        bgParticlesRef.current.push({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          vx: (Math.random() - 0.5) * 0.4,
+          vy: (Math.random() - 0.5) * 0.4,
+          size: 1.5 + Math.random() * 2,
+          opacity: baseOp,
+          baseOpacity: baseOp,
         });
       }
     }
 
-    let time = 0;
+    const spawnTrailParticles = (mx: number, my: number, pmx: number, pmy: number) => {
+      const dx = mx - pmx;
+      const dy = my - pmy;
+      const speed = Math.sqrt(dx * dx + dy * dy);
+      const count = Math.min(Math.floor(speed / 3) + 1, 6);
+      for (let i = 0; i < count; i++) {
+        const angle = Math.atan2(dy, dx) + (Math.random() - 0.5) * 1.8;
+        const spd = 0.5 + Math.random() * 2;
+        const isTeal = Math.random() > 0.25;
+        particlesRef.current.push({
+          x: mx + (Math.random() - 0.5) * 10,
+          y: my + (Math.random() - 0.5) * 10,
+          vx: -Math.cos(angle) * spd + (Math.random() - 0.5) * 0.5,
+          vy: -Math.sin(angle) * spd + (Math.random() - 0.5) * 0.5,
+          size: 1 + Math.random() * 2.5,
+          life: 1,
+          maxLife: 40 + Math.random() * 40,
+          color: isTeal ? "45,177,166" : "254,130,31",
+        });
+      }
+    };
 
     const draw = () => {
-      if (reducedMotionRef.current || isMobileRef.current) {
-        cancelAnimationFrame(animFrameRef.current);
+      if (reducedMotion || isMobile) {
         ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        animFrameRef.current = requestAnimationFrame(draw);
         return;
       }
 
-      time += 0.016;
       const w = window.innerWidth;
       const h = window.innerHeight;
       ctx.clearRect(0, 0, w, h);
 
       const sm = smoothMouseRef.current;
       const m = mouseRef.current;
-      sm.x += (m.x - sm.x) * 0.08;
-      sm.y += (m.y - sm.y) * 0.08;
+      sm.x += (m.x - sm.x) * 0.12;
+      sm.y += (m.y - sm.y) * 0.12;
 
-      if (glowRef.current) {
-        glowRef.current.style.transform = `translate(${sm.x - 300}px, ${sm.y - 300}px)`;
+      if (glowRef.current && sm.x > -1000) {
+        glowRef.current.style.transform = `translate(${sm.x - 250}px, ${sm.y - 250}px)`;
+        glowRef.current.style.opacity = "1";
       }
 
-      if (gridRef.current) {
-        const px = ((sm.x / w) - 0.5) * 8;
-        const py = ((sm.y / h) - 0.5) * 8;
+      if (gridRef.current && sm.x > -1000) {
+        const px = ((sm.x / w) - 0.5) * 12;
+        const py = ((sm.y / h) - 0.5) * 12;
         gridRef.current.style.transform = `translate(${px}px, ${py}px)`;
       }
 
-      const cx = sm.x;
-      const cy = sm.y;
+      const bgP = bgParticlesRef.current;
+      for (const p of bgP) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0) { p.x = 0; p.vx *= -1; }
+        if (p.x > w) { p.x = w; p.vx *= -1; }
+        if (p.y < 0) { p.y = 0; p.vy *= -1; }
+        if (p.y > h) { p.y = h; p.vy *= -1; }
 
-      if (cx < -1000) {
-        animFrameRef.current = requestAnimationFrame(draw);
-        return;
-      }
-
-      const positions: Array<{ x: number; y: number; pulse: number }> = [];
-      for (const node of nodesRef.current) {
-        const pulse = 0.7 + 0.3 * Math.sin(time * node.speed + node.phase);
-        const wobbleX = Math.sin(time * node.speed * 0.7 + node.phase) * 12;
-        const wobbleY = Math.cos(time * node.speed * 0.5 + node.phase + 1) * 12;
-        positions.push({
-          x: cx + node.baseX + wobbleX,
-          y: cy + node.baseY + wobbleY,
-          pulse,
-        });
-      }
-
-      for (let i = 0; i < positions.length; i++) {
-        for (let j = i + 1; j < positions.length; j++) {
-          const dx = positions[i].x - positions[j].x;
-          const dy = positions[i].y - positions[j].y;
+        if (sm.x > -1000) {
+          const dx = sm.x - p.x;
+          const dy = sm.y - p.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < NODE_RADIUS * 1.4) {
-            const fade = (1 - dist / (NODE_RADIUS * 1.4));
-            const avgPulse = (positions[i].pulse + positions[j].pulse) / 2;
+          if (dist < MOUSE_ATTRACT) {
+            const force = (MOUSE_ATTRACT - dist) / MOUSE_ATTRACT;
+            p.vx += dx * force * 0.0008;
+            p.vy += dy * force * 0.0008;
+            p.opacity = p.baseOpacity + force * 0.3;
+          } else {
+            p.opacity += (p.baseOpacity - p.opacity) * 0.05;
+          }
+        }
+
+        const spd = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
+        if (spd > 1.2) { p.vx *= 0.98; p.vy *= 0.98; }
+      }
+
+      for (let i = 0; i < bgP.length; i++) {
+        for (let j = i + 1; j < bgP.length; j++) {
+          const dx = bgP[i].x - bgP[j].x;
+          const dy = bgP[i].y - bgP[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < CONNECTION_DIST) {
+            const fade = 1 - dist / CONNECTION_DIST;
+            const nearMouse = sm.x > -1000 ? Math.max(
+              1 - Math.sqrt((bgP[i].x - sm.x) ** 2 + (bgP[i].y - sm.y) ** 2) / 350,
+              1 - Math.sqrt((bgP[j].x - sm.x) ** 2 + (bgP[j].y - sm.y) ** 2) / 350,
+              0
+            ) : 0;
+            const lineOpacity = fade * (0.06 + nearMouse * 0.18);
             ctx.beginPath();
-            ctx.moveTo(positions[i].x, positions[i].y);
-            ctx.lineTo(positions[j].x, positions[j].y);
-            ctx.strokeStyle = `rgba(45, 177, 166, ${LINE_OPACITY * fade * avgPulse})`;
-            ctx.lineWidth = 0.6;
+            ctx.moveTo(bgP[i].x, bgP[i].y);
+            ctx.lineTo(bgP[j].x, bgP[j].y);
+            ctx.strokeStyle = nearMouse > 0.3
+              ? `rgba(254, 130, 31, ${lineOpacity})`
+              : `rgba(45, 177, 166, ${lineOpacity})`;
+            ctx.lineWidth = 0.6 + nearMouse * 0.6;
             ctx.stroke();
           }
         }
       }
 
-      for (const pos of positions) {
-        const r = 2 + pos.pulse * 1.5;
+      for (const p of bgP) {
         ctx.beginPath();
-        ctx.arc(pos.x, pos.y, r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(45, 63, 71, ${NODE_OPACITY * pos.pulse})`;
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(45, 177, 166, ${p.opacity})`;
         ctx.fill();
+      }
+
+      const pm = prevMouseRef.current;
+      if (sm.x > -1000 && pm.x > -1000) {
+        spawnTrailParticles(sm.x, sm.y, pm.x, pm.y);
+      }
+      prevMouseRef.current = { x: sm.x, y: sm.y };
+
+      const trail = particlesRef.current;
+      for (let i = trail.length - 1; i >= 0; i--) {
+        const p = trail[i];
+        p.life++;
+        if (p.life > p.maxLife) { trail.splice(i, 1); continue; }
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.97;
+        p.vy *= 0.97;
+        const alpha = (1 - p.life / p.maxLife);
+        const sz = p.size * (0.3 + alpha * 0.7);
 
         ctx.beginPath();
-        ctx.arc(pos.x, pos.y, r + 4, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(45, 177, 166, ${0.03 * pos.pulse})`;
+        ctx.arc(p.x, p.y, sz, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${p.color}, ${alpha * 0.5})`;
         ctx.fill();
+
+        if (alpha > 0.3) {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, sz + 3, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${p.color}, ${alpha * 0.08})`;
+          ctx.fill();
+        }
+      }
+
+      if (sm.x > -1000) {
+        for (const p of bgP) {
+          const dx = sm.x - p.x;
+          const dy = sm.y - p.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 200) {
+            const fade = (1 - dist / 200);
+            ctx.beginPath();
+            ctx.moveTo(sm.x, sm.y);
+            ctx.lineTo(p.x, p.y);
+            ctx.strokeStyle = `rgba(254, 130, 31, ${fade * 0.15})`;
+            ctx.lineWidth = 0.5;
+            ctx.stroke();
+          }
+        }
       }
 
       animFrameRef.current = requestAnimationFrame(draw);
@@ -196,40 +280,31 @@ function AiTechBackground() {
       cancelAnimationFrame(animFrameRef.current);
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("resize", resize);
-      mq.removeEventListener("change", handler);
+      mq.removeEventListener("change", motionHandler);
     };
   }, []);
 
   return (
-    <div ref={containerRef} className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
       <div
         ref={gridRef}
         className="absolute -inset-4"
         style={{
           backgroundImage:
-            "radial-gradient(circle, rgba(45,177,166,0.06) 1px, transparent 1px)",
-          backgroundSize: "32px 32px",
+            "radial-gradient(circle, rgba(45,177,166,0.07) 1px, transparent 1px)",
+          backgroundSize: "28px 28px",
         }}
       />
       <div
         ref={glowRef}
-        className="absolute w-[600px] h-[600px] rounded-full will-change-transform"
+        className="absolute w-[500px] h-[500px] rounded-full will-change-transform"
         style={{
           background:
-            "radial-gradient(circle, rgba(45,177,166,0.07) 0%, rgba(45,177,166,0.03) 30%, transparent 70%)",
-          filter: "blur(40px)",
+            "radial-gradient(circle, rgba(45,177,166,0.12) 0%, rgba(254,130,31,0.04) 40%, transparent 70%)",
+          filter: "blur(60px)",
           transform: "translate(-9999px, -9999px)",
-        }}
-      />
-      <div
-        className="absolute w-[300px] h-[300px] rounded-full will-change-transform"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(254,130,31,0.04) 0%, transparent 70%)",
-          filter: "blur(50px)",
-          top: "30%",
-          left: "60%",
-          animation: "float-accent 8s ease-in-out infinite",
+          opacity: 0,
+          transition: "opacity 0.3s",
         }}
       />
       <canvas
