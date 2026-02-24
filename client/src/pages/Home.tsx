@@ -1062,7 +1062,7 @@ export default function Home() {
       </section>
       {/* SECTION 5: ANALYTICS */}
       <section id="analytics" className="py-24 bg-white relative pt-[10px] pb-[10px] ml-[0px] mr-[0px] mt-[-30px] mb-[-30px] text-[#304f43]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 bg-[#d4b2b01c]">
           {/* Header Row */}
           <motion.div {...fadeInUp} className="text-center max-w-4xl mx-auto mb-16">
             <h2 className="text-3xl md:text-5xl font-heading font-extrabold mb-6 text-[#2d3f47]">Your progress, explained clearly</h2>
