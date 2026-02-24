@@ -1202,7 +1202,7 @@ export default function Home() {
         </div>
       </section>
       {/* SECTION: OUR TEAM */}
-      <section id="team" className="py-24 bg-gray-50/50 relative">
+      <section id="team" className="py-24 bg-gray-50/50 relative mt-[-60px] mb-[-60px]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div {...fadeInUp} className="text-center max-w-3xl mx-auto mb-6">
             <h2 className="text-3xl md:text-4xl font-heading font-extrabold mb-4 text-[#2d3f47]">Meet the Team</h2>
