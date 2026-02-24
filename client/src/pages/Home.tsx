@@ -596,11 +596,49 @@ export default function Home() {
               <div className="absolute w-[280px] h-[280px] md:w-[360px] md:h-[360px] lg:w-[440px] lg:h-[440px] bg-teal-400/15 rounded-full blur-3xl -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
               <div className="absolute w-[200px] h-[200px] md:w-[260px] md:h-[260px] lg:w-[320px] lg:h-[320px] bg-orange-400/10 rounded-full blur-3xl -z-10 top-[60%] left-[40%] -translate-x-1/2 -translate-y-1/2"></div>
 
-              <div className="animate-hero-float">
+              <div className="animate-hero-float relative">
+                <svg
+                  className="absolute inset-0 w-full h-full -z-[1] pointer-events-none"
+                  viewBox="0 0 520 520"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  style={{ overflow: 'visible' }}
+                >
+                  <defs>
+                    <linearGradient id="gold-grad-1" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#d4a017" stopOpacity="0" />
+                      <stop offset="40%" stopColor="#f0c040" stopOpacity="0.9" />
+                      <stop offset="60%" stopColor="#ffe066" stopOpacity="1" />
+                      <stop offset="100%" stopColor="#d4a017" stopOpacity="0" />
+                    </linearGradient>
+                    <linearGradient id="gold-grad-2" x1="100%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stopColor="#d4a017" stopOpacity="0" />
+                      <stop offset="40%" stopColor="#f0c040" stopOpacity="0.8" />
+                      <stop offset="60%" stopColor="#ffe066" stopOpacity="1" />
+                      <stop offset="100%" stopColor="#d4a017" stopOpacity="0" />
+                    </linearGradient>
+                    <linearGradient id="gold-grad-3" x1="50%" y1="0%" x2="50%" y2="100%">
+                      <stop offset="0%" stopColor="#d4a017" stopOpacity="0" />
+                      <stop offset="45%" stopColor="#f5d060" stopOpacity="0.7" />
+                      <stop offset="55%" stopColor="#ffe066" stopOpacity="0.9" />
+                      <stop offset="100%" stopColor="#d4a017" stopOpacity="0" />
+                    </linearGradient>
+                    <filter id="gold-glow">
+                      <feGaussianBlur stdDeviation="3" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
+                  <ellipse cx="260" cy="260" rx="240" ry="100" className="animate-orbit-1" stroke="url(#gold-grad-1)" strokeWidth="1.5" filter="url(#gold-glow)" />
+                  <ellipse cx="260" cy="260" rx="250" ry="110" className="animate-orbit-2" stroke="url(#gold-grad-2)" strokeWidth="1" filter="url(#gold-glow)" />
+                  <ellipse cx="260" cy="260" rx="230" ry="90" className="animate-orbit-3" stroke="url(#gold-grad-3)" strokeWidth="1" filter="url(#gold-glow)" />
+                </svg>
                 <img 
                   src={heroHeartImg} 
                   alt="SYAN MedTech 3D Heart" 
-                  className="w-[260px] sm:w-[320px] md:w-[420px] lg:w-[520px] object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.15)] md:rotate-[-2deg]"
+                  className="w-[260px] sm:w-[320px] md:w-[420px] lg:w-[520px] object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.15)] md:rotate-[-2deg] relative z-10"
                   data-testid="img-hero-heart"
                 />
               </div>
