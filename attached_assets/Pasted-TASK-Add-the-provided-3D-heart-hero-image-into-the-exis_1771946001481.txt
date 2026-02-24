@@ -1,0 +1,60 @@
+TASK: Add the provided 3D heart hero image into the existing Landing Page Hero section and adjust layout so it looks beautiful, balanced, and responsive.
+
+IMAGE:
+Use this local asset path:
+ /mnt/data/dc8d1924-3960-4203-b084-1c7c5db2593a.png
+If the project uses src/assets, copy it into src/assets/hero-heart.png and import it.
+
+STRICT RULES:
+- Do NOT change any other sections or routes.
+- Do NOT change existing text content wording unless it’s required for spacing only.
+- Keep current brand colors and overall theme.
+- Only modify Hero section layout/styling to accommodate the image.
+
+DESIGN GOAL:
+- Two-column hero on desktop: Left = headline/subtext/CTAs; Right = big heart image.
+- Balanced spacing: text should not look cramped, image should not overflow.
+- On mobile: stack vertically with image first or second (whichever looks cleaner), keep image centered.
+
+IMPLEMENTATION DETAILS:
+1) Hero Layout
+- Wrap hero content in a max-width container: max-w-7xl mx-auto px-4 sm:px-6 lg:px-8
+- Use grid on md+:
+  grid grid-cols-1 md:grid-cols-2 gap-10 items-center
+- Left column: keep existing heading, subtitle, CTA buttons.
+- Right column: add image container with relative positioning.
+
+2) Image Styling (must look premium)
+- Set image width responsive:
+  - mobile: w-[260px] sm:w-[320px]
+  - desktop: md:w-[420px] lg:w-[520px]
+- Add subtle depth:
+  - drop-shadow / soft glow (no harsh neon)
+  - slightly rotate on desktop for dynamism: md:rotate-2 (or rotate-[-2deg])
+- Make sure it never stretches: object-contain
+- Add alt text: "SYAN MedTech 3D Heart"
+
+3) Background Accent behind image (subtle)
+- Add 1–2 blurred gradient blobs behind the heart using absolute divs inside the image wrapper:
+  - one teal-ish blur, one orange-ish blur
+  - opacity low (10–25%), blur-3xl, rounded-full
+- Keep it classy; do not overpower the heart.
+
+4) Micro-interaction (optional but light)
+- Add gentle floating animation only to the image container (CSS keyframes or Tailwind animation):
+  - translateY: 0 -> -8px -> 0 over 6s ease-in-out infinite
+- If user prefers reduced motion, disable animation using prefers-reduced-motion.
+
+5) Responsiveness + Safety
+- Ensure hero height doesn’t break:
+  - avoid fixed heights; use py-16 md:py-24
+- Ensure CTAs remain visible above the fold.
+- Ensure image does not cause horizontal scrolling (overflow-x-hidden if needed on hero section only).
+
+6) Deliverable
+- Update only the Hero component/file(s) where the Hero is defined.
+- If assets folder structure is needed, add the image into src/assets and import it properly.
+
+OUTPUT:
+- Make changes and show the exact updated Hero component code.
+- Mention which file(s) you edited.
