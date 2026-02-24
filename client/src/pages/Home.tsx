@@ -22,6 +22,8 @@ import {
   Flame,
   Award,
   Zap,
+  Star,
+  Quote,
 } from "lucide-react";
 import {
   Accordion,
@@ -603,35 +605,71 @@ export default function Home() {
       </section>
 
       {/* SECTION 6: SOCIAL PROOF */}
-      <section className="py-24 bg-gray-50/50 border-y border-gray-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div {...fadeInUp} className="mb-12">
-            <h2 className="text-3xl font-heading font-bold mb-4">Built for serious exam prep</h2>
-            <p className="text-foreground/60 font-medium tracking-wide text-sm uppercase">
-              USED BY STUDENTS PREPARING FOR FCPS, MBBS, USMLE, MRCP, AMC, NRE
+      <section className="py-24 bg-primary/5 border-y border-primary/10 relative overflow-hidden">
+        {/* Background decorative elements */}
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[80px] -z-10"></div>
+        <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-secondary/10 rounded-full blur-[80px] -z-10"></div>
+        
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+          <motion.div {...fadeInUp} className="mb-16">
+            <h2 className="text-3xl md:text-4xl font-heading font-bold mb-4">Built for serious exam prep</h2>
+            <p className="text-foreground/60 font-semibold tracking-wider text-sm uppercase flex flex-col sm:flex-row items-center justify-center gap-3">
+              <span className="hidden sm:block h-px w-8 bg-gray-300"></span>
+              Used by students preparing for FCPS, MBBS, USMLE, MRCP, AMC, NRE
+              <span className="hidden sm:block h-px w-8 bg-gray-300"></span>
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 px-4">
             {[
-              { quote: "Explanations are crisp and exam-focused. It cut my revision time in half.", exam: "FCPS Part 1 Candidate" },
-              { quote: "Analytics helped me find weak topics I didn't even know I had. Extremely precise.", exam: "USMLE Step 1 Student" },
-              { quote: "Mock mode feels exactly like real exam pressure. Best practice interface I've used.", exam: "MRCP Candidate" }
+              { 
+                quote: "Explanations are crisp and exam-focused. It cut my revision time in half.", 
+                exam: "FCPS Part 1 Candidate",
+                initials: "FC",
+                color: "bg-teal-50 text-teal-700 ring-teal-100"
+              },
+              { 
+                quote: "Analytics helped me find weak topics I didn't even know I had. Extremely precise.", 
+                exam: "USMLE Step 1 Student",
+                initials: "US",
+                color: "bg-orange-50 text-orange-700 ring-orange-100"
+              },
+              { 
+                quote: "Mock mode feels exactly like real exam pressure. Best practice interface I've used.", 
+                exam: "MRCP Candidate",
+                initials: "MR",
+                color: "bg-blue-50 text-blue-700 ring-blue-100"
+              }
             ].map((testimonial, i) => (
               <motion.div 
                 key={i}
-                initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
-                className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 text-left"
+                initial={{ opacity: 0, y: 30 }} 
+                whileInView={{ opacity: 1, y: 0 }} 
+                viewport={{ once: true }} 
+                transition={{ delay: i * 0.15, duration: 0.6 }}
+                className={`bg-white p-8 rounded-[2rem] shadow-xl shadow-gray-200/40 border border-white text-left relative group hover:-translate-y-2 transition-transform duration-300 ${i === 1 ? 'md:-translate-y-6 md:hover:-translate-y-8' : ''}`}
               >
-                <div className="flex text-secondary mb-4">
-                  {[...Array(5)].map((_, j) => <Award key={j} size={16} fill="currentColor" className="mr-1" />)}
-                </div>
-                <p className="text-lg font-medium text-foreground mb-6 leading-relaxed">"{testimonial.quote}"</p>
-                <div className="flex items-center">
-                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold mr-3">
-                    {testimonial.exam.charAt(0)}
+                {/* Large quote mark behind */}
+                <Quote size={80} className="absolute top-6 right-6 text-gray-100 -z-0 rotate-12 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6" />
+                
+                <div className="relative z-10 h-full flex flex-col">
+                  <div className="flex text-secondary mb-6">
+                    {[...Array(5)].map((_, j) => <Star key={j} size={18} fill="currentColor" className="mr-1 drop-shadow-sm" />)}
                   </div>
-                  <span className="text-sm font-semibold text-foreground/60">{testimonial.exam}</span>
+                  
+                  <p className="text-xl font-medium text-foreground mb-8 leading-relaxed">
+                    "{testimonial.quote}"
+                  </p>
+                  
+                  <div className="flex items-center mt-auto pt-6 border-t border-gray-50">
+                    <div className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg mr-4 ring-4 ${testimonial.color}`}>
+                      {testimonial.initials}
+                    </div>
+                    <div>
+                      <h4 className="text-sm font-bold text-foreground">Verified User</h4>
+                      <span className="text-xs font-semibold text-foreground/50">{testimonial.exam}</span>
+                    </div>
+                  </div>
                 </div>
               </motion.div>
             ))}
