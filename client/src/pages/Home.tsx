@@ -1294,13 +1294,6 @@ export default function Home() {
             ))}
           </div>
 
-          {/* Collaboration CTA */}
-          <motion.div {...fadeInUp} className="text-center mt-14">
-            <p className="text-[#2d3f47]/50 font-medium mb-4">Want to collaborate or contribute?</p>
-            <a href="#" className="inline-flex items-center px-6 py-3 rounded-full text-primary border-2 border-primary font-bold hover:bg-primary hover:text-white transition-all group">
-              <Mail size={16} className="mr-2" /> Contact Us
-            </a>
-          </motion.div>
         </div>
       </section>
       {/* SECTION 7: PRICING */}
