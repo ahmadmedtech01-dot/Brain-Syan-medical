@@ -973,15 +973,6 @@ export default function Home() {
                 ))}
               </motion.ul>
               
-              {/* CTA Container */}
-              <motion.div initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.7 }}>
-                <div className="text-center mt-3">
-                  <p className="text-xs font-bold text-gray-400">Works best after 1–2 mocks.</p>
-                  <p className="text-[10px] font-semibold text-gray-300 mt-1 flex items-center justify-center">
-                    <Zap size={10} className="mr-1" /> Fast loading analytics with smart caching
-                  </p>
-                </div>
-              </motion.div>
 
             </div>
 
