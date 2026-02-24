@@ -30,6 +30,10 @@ import {
   AlertTriangle,
   TrendingUp,
   Lightbulb,
+  FileText,
+  Save,
+  GraduationCap,
+  Mail,
 } from "lucide-react";
 import {
   Accordion,
@@ -627,42 +631,82 @@ export default function Home() {
         </div>
       </section>
       {/* SECTION 4: NOTES + AI TOPICS */}
-      <section id="notes" className="py-24 bg-primary/5 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-1/2 h-full bg-primary/10 rounded-l-[100px] -z-10"></div>
-        
+      <section id="notes" className="py-24 bg-white relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
             
+            {/* LEFT COLUMN */}
             <motion.div {...fadeInUp}>
-              <h2 className="text-3xl md:text-4xl font-heading font-bold mb-6">High-Yield Notes + <span className="text-primary">AI Topic Boost</span></h2>
-              <p className="text-lg text-foreground/70 mb-10">Faster revision, better retention. Get straight to the exam-focused key points without wasting time on fluff.</p>
+              <h2 className="text-3xl md:text-4xl font-heading font-extrabold mb-4 text-[#2d3f47]">High-Yield Notes + <span className="text-primary">AI Topic Boost</span></h2>
+              <p className="text-lg text-[#2d3f47]/70 mb-8 leading-relaxed">Faster revision, better retention — straight to the exam-focused key points.</p>
               
-              <div className="space-y-4 mb-10">
-                {[
-                  { title: "High-Yield Notes", desc: "Manually curated, highly accurate study material." },
-                  { title: "AI Topic Notes", desc: "AI-assisted intelligent summaries of complex topics." },
-                  { title: "Quick Revision Sheets", desc: "Bullet points, mnemonics, and comparative tables." }
-                ].map((item, i) => (
-                  <div key={i} className="flex p-4 bg-white rounded-2xl shadow-sm border border-gray-100">
-                    <div className="mr-4 mt-1 w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                      <CheckCircle2 size={14} className="text-primary" />
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-lg">{item.title}</h4>
-                      <p className="text-foreground/60 text-sm">{item.desc}</p>
-                    </div>
-                  </div>
+              {/* Mode Toggle */}
+              <div className="inline-flex bg-gray-100 rounded-xl p-1 mb-10">
+                {["High-Yield", "AI Topic Notes", "Quick Sheets"].map((mode, i) => (
+                  <button key={i} className={`px-4 py-2 rounded-lg text-sm font-bold transition-all ${i === 0 ? 'bg-primary text-white shadow-sm' : 'text-[#2d3f47]/60 hover:text-[#2d3f47]'}`}>
+                    {mode}
+                  </button>
                 ))}
               </div>
               
-              <Link href="/notes">
-                <a className="inline-flex items-center px-6 py-3 rounded-full text-primary border-2 border-primary font-bold hover:bg-primary hover:text-white transition-all group" data-testid="btn-explore-notes">
-                  Explore Notes
-                  <ChevronRight size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />
-                </a>
-              </Link>
+              {/* Feature Cards */}
+              <div className="space-y-4 mb-10">
+                {[
+                  { 
+                    title: "High-Yield Notes", 
+                    desc: "Manually curated, exam-first notes.",
+                    bullets: ["Key points only", "Clinically accurate"],
+                    icon: <FileText size={20} className="text-primary" />
+                  },
+                  { 
+                    title: "AI Topic Notes", 
+                    desc: "AI-assisted summaries for complex topics.",
+                    bullets: ["Fast overview", "High-yield highlights"],
+                    icon: <BrainCircuit size={20} className="text-primary" />
+                  },
+                  { 
+                    title: "Quick Revision Sheets", 
+                    desc: "Bullets, mnemonics, and comparison tables.",
+                    bullets: ["Rapid recall", "Last-day revision"],
+                    icon: <Zap size={20} className="text-primary" />
+                  }
+                ].map((item, i) => (
+                  <motion.div 
+                    key={i} 
+                    initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
+                    className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all group"
+                  >
+                    <div className="flex items-start">
+                      <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mr-4 shrink-0 group-hover:scale-110 transition-transform">
+                        {item.icon}
+                      </div>
+                      <div className="flex-1">
+                        <h4 className="font-bold text-[#2d3f47] text-lg mb-1">{item.title}</h4>
+                        <p className="text-[#2d3f47]/60 text-sm mb-2">{item.desc}</p>
+                        <div className="flex items-center gap-3 text-xs font-semibold text-[#2d3f47]/50">
+                          {item.bullets.map((b, j) => (
+                            <span key={j} className="flex items-center"><div className="w-1 h-1 rounded-full bg-primary mr-1.5"></div>{b}</span>
+                          ))}
+                        </div>
+                      </div>
+                      <span className="text-[10px] font-bold text-primary bg-primary/5 px-2 py-1 rounded shrink-0 ml-2 hidden sm:block">Included</span>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+              
+              <div className="flex items-center gap-4 flex-wrap">
+                <Link href="/notes">
+                  <a className="inline-flex items-center px-6 py-3 rounded-full text-primary border-2 border-primary font-bold hover:bg-primary hover:text-white transition-all group" data-testid="btn-explore-notes">
+                    Explore Notes
+                    <ChevronRight size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />
+                  </a>
+                </Link>
+                <a href="#" className="text-secondary font-bold text-sm hover:underline">See a sample topic &rarr;</a>
+              </div>
             </motion.div>
 
+            {/* RIGHT COLUMN: Notes Viewer Mock */}
             <motion.div 
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
@@ -670,16 +714,73 @@ export default function Home() {
               transition={{ duration: 0.6 }}
               className="relative"
             >
-              <img 
-                src={notesImg} 
-                alt="Topic Notes Viewer Mockup" 
-                className="w-full object-contain drop-shadow-2xl rounded-2xl border border-white/40"
-                data-testid="img-notes-mockup"
-              />
-              {/* Decorative buttons on mockup image to simulate UI */}
-              <div className="absolute top-4 right-4 flex space-x-2">
-                 <div className="w-8 h-8 rounded-full bg-white shadow-md flex items-center justify-center text-primary"><Bookmark size={14} /></div>
-                 <div className="w-8 h-8 rounded-full bg-white shadow-md flex items-center justify-center text-primary"><Download size={14} /></div>
+              <div className="bg-white rounded-[18px] shadow-xl border border-gray-100 overflow-hidden">
+                {/* Viewer Top Bar */}
+                <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+                  <div>
+                    <p className="text-[10px] font-extrabold text-gray-400 uppercase tracking-widest mb-0.5">Topic</p>
+                    <h4 className="font-bold text-[#2d3f47] text-lg">Acute Asthma (Adult)</h4>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-extrabold bg-primary/10 text-primary px-2.5 py-1 rounded-full">High Yield</span>
+                    <span className="text-[10px] font-extrabold bg-secondary/10 text-secondary px-2.5 py-1 rounded-full">AI Boost</span>
+                  </div>
+                </div>
+                
+                {/* Progress bar */}
+                <div className="px-6 pt-3 pb-1">
+                  <div className="flex items-center justify-between text-[10px] font-bold text-gray-400 mb-1.5">
+                    <span>Revision completeness</span>
+                    <span className="text-primary">68%</span>
+                  </div>
+                  <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                    <motion.div initial={{ width: 0 }} whileInView={{ width: "68%" }} transition={{ duration: 1.5, delay: 0.3 }} className="h-full bg-primary rounded-full"></motion.div>
+                  </div>
+                </div>
+
+                {/* Viewer Content */}
+                <div className="p-6 space-y-5 text-sm">
+                  {[
+                    { heading: "Key Concepts", points: ["Airway inflammation + bronchial hyperresponsiveness", "Triggers: viral URTI, allergens, exercise, smoke"] },
+                    { heading: "Presentation", points: ["Wheeze, dyspnea, cough, chest tightness", "Silent chest = severe obstruction"] },
+                    { heading: "Diagnosis", points: ["PEF/FEV1 reduced", "ABG: rising PaCO2 indicates fatigue"] },
+                    { heading: "Management (Exam Focus)", points: ["O2 to target saturation", "SABA + ipratropium nebulization", "Systemic steroids early", "IV MgSO4 in severe cases"] },
+                    { heading: "High-Yield Pearls", points: ["Do NOT sedate", "Consider intubation if exhaustion / altered sensorium"] },
+                  ].map((section, i) => (
+                    <div key={i}>
+                      <h5 className="font-bold text-[#2d3f47] mb-2 flex items-center">
+                        <div className="w-1 h-4 bg-primary rounded-full mr-2.5"></div>
+                        {section.heading}
+                      </h5>
+                      <ul className="space-y-1.5 pl-5">
+                        {section.points.map((point, j) => (
+                          <li key={j} className="text-[#2d3f47]/70 text-[13px] leading-relaxed flex items-start">
+                            <div className="w-1.5 h-1.5 rounded-full bg-gray-300 mr-2.5 mt-1.5 shrink-0"></div>
+                            {point}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Action Row */}
+                <div className="px-6 py-4 border-t border-gray-100 flex items-center justify-between">
+                  <div className="flex items-center gap-4">
+                    {[
+                      { icon: <Save size={16} />, label: "Save" },
+                      { icon: <Bookmark size={16} />, label: "Bookmark" },
+                      { icon: <Download size={16} />, label: "Download" },
+                    ].map((action, i) => (
+                      <button key={i} className="flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-primary/80 transition-colors">
+                        {action.icon} {action.label}
+                      </button>
+                    ))}
+                  </div>
+                  <button className="flex items-center gap-1.5 text-xs font-bold text-secondary bg-secondary/10 px-3 py-1.5 rounded-lg hover:bg-secondary/20 transition-colors">
+                    <GraduationCap size={14} /> Quiz this Topic
+                  </button>
+                </div>
               </div>
             </motion.div>
             
@@ -1098,34 +1199,49 @@ export default function Home() {
         </div>
       </section>
       {/* SECTION: OUR TEAM */}
-      <section className="py-24 bg-white relative">
+      <section id="team" className="py-24 bg-gray-50/50 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div {...fadeInUp} className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-4xl font-heading font-bold mb-4">Meet the Team</h2>
-            <p className="text-lg text-foreground/60 leading-relaxed">
-              We are a group of medical professionals and technologists dedicated to making exam preparation more accessible, accurate, and efficient for students worldwide.
+          <motion.div {...fadeInUp} className="text-center max-w-3xl mx-auto mb-6">
+            <h2 className="text-3xl md:text-4xl font-heading font-extrabold mb-4 text-[#2d3f47]">Meet the Team</h2>
+            <p className="text-lg text-[#2d3f47]/60 leading-relaxed">
+              Built by doctors and technologists focused on exam realism, accuracy, and outcomes.
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {/* Credibility Strip */}
+          <motion.div {...fadeInUp} className="flex flex-wrap justify-center gap-3 mb-16">
+            {["Clinically Reviewed", "Exam-Focused", "High-Yield Notes", "Analytics Driven"].map((badge, i) => (
+              <span key={i} className="px-4 py-1.5 rounded-full bg-white text-primary border border-primary/20 text-xs font-bold shadow-sm">
+                {badge}
+              </span>
+            ))}
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
               {
-                name: "Dr. Sarah Johnson",
-                role: "Chief Medical Officer",
-                desc: "Former examiner with 15+ years of experience in medical education and curriculum design.",
-                color: "from-teal-100 to-teal-50"
+                name: "Dr. Clinical Lead",
+                role: "Clinical & Content Review",
+                badge: "Clinical Lead",
+                desc: "Ensures every MCQ explanation is exam-aligned and clinically accurate.",
+                tags: ["Content Quality", "High-Yield", "Guidelines"],
+                initials: "CL"
               },
               {
-                name: "Michael Chen",
-                role: "Lead Product Designer",
-                desc: "Obsessed with creating intuitive learning interfaces that reduce cognitive load during study sessions.",
-                color: "from-orange-100 to-orange-50"
+                name: "Product & UX Lead",
+                role: "Learning Experience Design",
+                badge: "UX Lead",
+                desc: "Designs a distraction-free exam interface and smooth revision workflows.",
+                tags: ["Student UX", "Exam UI", "Retention"],
+                initials: "UX"
               },
               {
-                name: "Dr. Elena Rodriguez",
-                role: "Head of Content",
-                desc: "Manages our team of 50+ specialized physicians who curate and verify every single question.",
-                color: "from-blue-100 to-blue-50"
+                name: "Engineering Lead",
+                role: "Platform & Analytics",
+                badge: "Tech Lead",
+                desc: "Builds fast performance tracking, smart analytics, and reliable exam modes.",
+                tags: ["Analytics", "Performance", "Scalability"],
+                initials: "EL"
               }
             ].map((member, i) => (
               <motion.div 
@@ -1134,23 +1250,54 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.15 }}
-                className="bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 group"
+                className="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-lg hover:border-primary/20 transition-all duration-300 group relative"
               >
-                <div className={`h-32 bg-gradient-to-br ${member.color} relative`}>
-                  <div className="absolute -bottom-12 left-8 w-24 h-24 bg-white rounded-2xl p-2 shadow-sm">
-                    <div className="w-full h-full bg-gray-200 rounded-xl flex items-center justify-center font-heading font-bold text-gray-400 text-2xl">
-                      {member.name.split(' ').map(n => n[0]).join('').substring(0, 2)}
+                {/* Top accent line */}
+                <div className="h-1 bg-gradient-to-r from-primary via-primary/60 to-transparent"></div>
+                
+                <div className="p-7">
+                  {/* Top row: Avatar + Badge */}
+                  <div className="flex items-start justify-between mb-5">
+                    <div className="w-14 h-14 rounded-full border-2 border-primary/30 flex items-center justify-center font-heading font-bold text-primary text-lg bg-primary/5 group-hover:border-primary/60 transition-colors">
+                      {member.initials}
                     </div>
+                    <span className="text-[10px] font-extrabold bg-primary/10 text-primary px-2.5 py-1 rounded-full uppercase tracking-wider">
+                      {member.badge}
+                    </span>
                   </div>
-                </div>
-                <div className="pt-16 pb-8 px-8">
-                  <h3 className="text-xl font-bold text-[#2d3f47] mb-1 group-hover:text-primary transition-colors">{member.name}</h3>
-                  <p className="text-secondary font-semibold text-sm mb-4">{member.role}</p>
-                  <p className="text-[#2d3f47]/70 text-sm leading-relaxed">{member.desc}</p>
+
+                  {/* Name + Role */}
+                  <div className="mb-4">
+                    <h3 className="text-xl font-bold text-[#2d3f47] mb-1 flex items-center">
+                      {member.name}
+                      <div className="w-2 h-2 rounded-full bg-secondary ml-2"></div>
+                    </h3>
+                    <p className="text-secondary font-semibold text-sm">{member.role}</p>
+                  </div>
+
+                  {/* Bio */}
+                  <p className="text-[#2d3f47]/65 text-sm leading-relaxed mb-5">{member.desc}</p>
+
+                  {/* Focus Tags */}
+                  <div className="flex flex-wrap gap-2">
+                    {member.tags.map((tag, j) => (
+                      <span key={j} className="text-[11px] font-semibold text-[#2d3f47]/50 bg-gray-100 px-3 py-1 rounded-md">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </motion.div>
             ))}
           </div>
+
+          {/* Collaboration CTA */}
+          <motion.div {...fadeInUp} className="text-center mt-14">
+            <p className="text-[#2d3f47]/50 font-medium mb-4">Want to collaborate or contribute?</p>
+            <a href="#" className="inline-flex items-center px-6 py-3 rounded-full text-primary border-2 border-primary font-bold hover:bg-primary hover:text-white transition-all group">
+              <Mail size={16} className="mr-2" /> Contact Us
+            </a>
+          </motion.div>
         </div>
       </section>
       {/* SECTION 7: PRICING */}

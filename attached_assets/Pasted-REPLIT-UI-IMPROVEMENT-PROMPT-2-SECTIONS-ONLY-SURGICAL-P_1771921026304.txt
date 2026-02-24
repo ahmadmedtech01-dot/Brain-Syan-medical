@@ -1,0 +1,200 @@
+REPLIT UI IMPROVEMENT PROMPT (2 SECTIONS ONLY — SURGICAL)
+PROJECT: SYAN EXAMS Landing Page
+TASK: Improve ONLY these 2 sections:
+A) “Meet the Team”
+B) “High-Yield Notes + AI Topic Boost”
+
+ABSOLUTE RULES:
+- Do NOT change navbar, hero, pricing, footer, or any other sections.
+- Do NOT change routing, existing CTA destinations, or site structure.
+- Only upgrade UI/UX, layout, copy clarity, and micro-interactions inside these 2 sections.
+- Keep design consistent with SYAN brand and modern medical-tech style.
+
+====================================================
+BRAND COLORS (MUST USE EXACT)
+====================================================
+SYAN Orange:  #FE821F
+SYAN Teal:    #2DB1A6
+Charcoal:     #2D3F47
+Background:   #FFFFFF
+Light gray only for subtle borders/dividers/shadows.
+
+Typography:
+- Headings bold, modern.
+- Body readable, slightly muted charcoal.
+
+====================================================
+SECTION A: IMPROVE “MEET THE TEAM”
+====================================================
+
+GOALS:
+1) Make it look more premium and credible (not generic).
+2) Replace oversized pastel blocks with cleaner brand-driven styling.
+3) Add “trust signals” and “roles that matter” for exam-prep credibility.
+4) Improve spacing, hierarchy, and card balance.
+5) Keep it lightweight and responsive.
+
+NEW DESIGN (REPLACE CURRENT TEAM SECTION UI):
+1) Header
+- Title: “Meet the Team”
+- Subtitle: “Built by doctors and technologists focused on exam realism, accuracy, and outcomes.”
+
+Add a small “credibility strip” under subtitle (4 mini badges/chips):
+- “Clinically Reviewed”
+- “Exam-Focused”
+- “High-Yield Notes”
+- “Analytics Driven”
+
+2) Team Cards Grid
+- 3 cards desktop, 2 tablet, 1 mobile.
+- Each card: clean white background, soft shadow, 16px radius.
+- Remove large colored top half backgrounds.
+- Add a thin top accent line using Teal, and a tiny Orange dot near the name.
+
+Card layout:
+- Left top: circular avatar placeholder with initials (use Teal outline ring).
+- Right top: small role badge (Teal pill) e.g., “Clinical Lead”
+- Name (Charcoal, bold)
+- Role (Orange text)
+- 2–3 lines bio (muted charcoal)
+- Add “Focus” mini tags row at bottom (small chips):
+  Example:
+  - “Content Quality”
+  - “Exam Simulation”
+  - “Student UX”
+  - “Analytics”
+
+Suggested (keep placeholders if real names not final):
+Card 1:
+Name: “Dr. Clinical Lead”
+Role: “Clinical & Content Review”
+Bio: “Ensures every MCQ explanation is exam-aligned and clinically accurate.”
+Tags: “Content Quality” “High-Yield” “Guidelines”
+
+Card 2:
+Name: “Product & UX Lead”
+Role: “Learning Experience Design”
+Bio: “Designs a distraction-free exam interface and smooth revision workflows.”
+Tags: “Student UX” “Exam UI” “Retention”
+
+Card 3:
+Name: “Engineering Lead”
+Role: “Platform & Analytics”
+Bio: “Builds fast performance tracking, smart analytics, and reliable exam modes.”
+Tags: “Analytics” “Performance” “Scalability”
+
+3) Add a subtle CTA row (optional but recommended inside section):
+- Text: “Want to collaborate or contribute?”
+- Button: “Contact Us” (Teal outline) -> /contact (do not change route if already exists)
+
+MICRO-INTERACTIONS:
+- Hover on card: slight lift + teal border glow (very subtle).
+- Avatar ring animates slightly on hover.
+- Role badge stays crisp (no heavy gradient).
+
+====================================================
+SECTION B: IMPROVE “HIGH-YIELD NOTES + AI TOPIC BOOST”
+====================================================
+
+GOALS:
+1) Make this section feel like a real “Notes Viewer” product.
+2) Replace any nonsense placeholder text inside the viewer with meaningful medical note placeholders.
+3) Improve the 3 left feature cards and the right viewer mock.
+4) Add “Download / Save / Bookmark / Quiz from Topic” action row (visual only).
+5) Keep the section clean, premium, and consistent with brand.
+
+NEW DESIGN (REPLACE CURRENT NOTES SECTION UI):
+Layout: 2-column (desktop), stacked (mobile).
+LEFT (55–60%):
+- Title: “High-Yield Notes + AI Topic Boost”
+  with “AI Topic Boost” highlighted in Teal.
+- Subtitle: “Faster revision, better retention — straight to the exam-focused key points.”
+
+Add a “mode toggle” segmented control (visual UI):
+[ High-Yield ] [ AI Topic Notes ] [ Quick Sheets ]
+- Default selected: High-Yield (Teal)
+- When switching (optional): update right viewer content; if not implementing logic, keep as static UI.
+
+Replace the 3 stacked boxes with “Feature Cards” that look richer:
+Each feature card:
+- Icon badge (Teal outline)
+- Title (Charcoal)
+- One-liner
+- Mini bullets (2 bullets max)
+- Small “Included in Plans” label
+
+Cards:
+1) High-Yield Notes
+   - One-liner: “Manually curated, exam-first notes.”
+   - Bullets: “Key points only” • “Clinically accurate”
+2) AI Topic Notes
+   - One-liner: “AI-assisted summaries for complex topics.”
+   - Bullets: “Fast overview” • “High-yield highlights”
+3) Quick Revision Sheets
+   - One-liner: “Bullets, mnemonics, and comparison tables.”
+   - Bullets: “Rapid recall” • “Last-day revision”
+
+CTA Button:
+“Explore Notes” (Teal outline) + small arrow.
+Add secondary micro-link under it:
+“See a sample topic →” (Orange text)
+
+RIGHT (40–45%):
+Create a premium “Notes Viewer” mock card (like an app screenshot):
+- White card, 18px radius, soft shadow, subtle inner border.
+Top bar:
+- “Topic: Acute Asthma (Adult)” (example topic)
+- Right side: small pill badges:
+  “High Yield” (Teal pill)
+  “AI Boost” (Orange pill)
+
+Viewer content (REPLACE nonsense text with realistic placeholders):
+Section headings + bullets:
+1) Key Concepts
+- “Airway inflammation + bronchial hyperresponsiveness”
+- “Triggers: viral URTI, allergens, exercise, smoke”
+2) Presentation
+- “Wheeze, dyspnea, cough, chest tightness”
+- “Silent chest = severe obstruction”
+3) Diagnosis
+- “PEF/FEV1 reduced”
+- “ABG: rising PaCO2 indicates fatigue”
+4) Management (Exam Focus)
+- “O2 to target saturation”
+- “SABA + ipratropium nebulization”
+- “Systemic steroids early”
+- “IV MgSO4 in severe cases”
+5) High-Yield Pearls
+- “Do NOT sedate”
+- “Consider intubation if exhaustion / altered sensorium”
+
+Action row at bottom (icons + labels):
+- Save
+- Bookmark
+- Download
+- “Quiz this Topic”
+Keep icons Teal; highlight “Quiz this Topic” with Orange accent.
+
+Add a small “progress mini bar” below topic title:
+“Revision completeness: 68%” (Teal progress bar)
+
+MICRO-INTERACTIONS:
+- Hover on feature cards: slight lift.
+- Viewer badges have subtle glow.
+- CTA button hover: shadow + slight move.
+
+====================================================
+RESPONSIVE RULES
+====================================================
+- Desktop: 2 columns (text/cards left, viewer right).
+- Tablet: viewer below, keep spacing.
+- Mobile: stack everything; viewer full width; buttons full width.
+
+====================================================
+OUTPUT REQUIREMENT
+====================================================
+Provide updated JSX/TSX + Tailwind code for ONLY these 2 sections.
+- Do not touch other components.
+- Use brand colors exactly.
+- Replace placeholder nonsense viewer text with realistic medical note sample content.
+- Ensure section ids remain consistent (e.g., id="team" and id="notes" if already used).
