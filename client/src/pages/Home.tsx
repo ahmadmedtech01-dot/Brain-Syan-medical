@@ -332,7 +332,7 @@ export default function Home() {
         </div>
       </section>
       {/* SECTION 2: FEATURES */}
-      <section id="features" className="py-24 bg-gray-50/50 relative">
+      <section id="features" className="py-24 bg-gray-50/50 relative mt-[-85px] mb-[-85px]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div 
             {...fadeInUp}
