@@ -34,6 +34,9 @@ import {
   Save,
   GraduationCap,
   Mail,
+  MessageSquare,
+  Clock3,
+  Send,
 } from "lucide-react";
 import {
   Accordion,
@@ -1362,35 +1365,122 @@ export default function Home() {
           </div>
         </div>
       </section>
-      {/* SECTION 8: FAQs */}
+      {/* SECTION 8: FAQs + CONTACT */}
       <section id="faqs" className="py-24 bg-gray-50/50">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div {...fadeInUp} className="text-center mb-12">
-            <h2 className="text-3xl font-heading font-bold mb-4">Frequently Asked Questions</h2>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div {...fadeInUp} className="text-center mb-14">
+            <h2 className="text-3xl md:text-4xl font-heading font-extrabold mb-4 text-[#2d3f47]">Frequently Asked Questions</h2>
+            <p className="text-[#2d3f47]/60">Everything you need to know about SYAN EXAMS.</p>
           </motion.div>
 
-          <motion.div {...fadeInUp} className="bg-white rounded-2xl p-2 md:p-6 border border-gray-100 shadow-sm">
-            <Accordion type="single" collapsible className="w-full">
-              {[
-                { q: "Which exams do you support?", a: "We currently support targeted preparation for FCPS, MBBS, USMLE, MRCP, AMC, and NRE with specific patterns for each." },
-                { q: "Do I get explanations for every MCQ?", a: "Yes, every single question features a detailed, step-by-step explanation detailing why the correct answer is right, and why the others are wrong." },
-                { q: "Are notes included in all plans?", a: "Yes! High-yield notes and AI-assisted topic notes are included across all subscription durations." },
-                { q: "What is AI Topic Notes?", a: "Our AI processes vast amounts of medical literature to provide you with concise, easy-to-read, and highly testable bullet points for rapid revision." },
-                { q: "Can I practice by topic and difficulty?", a: "Absolutely. You can filter questions by system, module, or specific topic, and choose between Beginner, Intermediate, or Advanced difficulty levels." },
-                { q: "Do you have full-length mock exams?", a: "Yes, our 'Timed Mock Exam' mode simulates the exact format, timer, and pressure of the real exams." },
-                { q: "How do analytics help me improve?", a: "Our analytics track your accuracy over time, identify your weakest subjects in a heatmap, and suggest specifically what you should revise next." },
-              ].map((faq, i) => (
-                <AccordionItem key={i} value={`item-${i}`} className="border-b border-gray-100 last:border-0">
-                  <AccordionTrigger className="text-left font-semibold text-foreground hover:text-primary transition-colors py-4">
-                    {faq.q}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-foreground/70 leading-relaxed pb-4">
-                    {faq.a}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </motion.div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+            {/* LEFT: Contact Us Panel */}
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+              className="lg:col-span-5 order-2 lg:order-1"
+            >
+              <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden hover:shadow-md transition-shadow">
+                <div className="h-1 bg-gradient-to-r from-primary via-primary/60 to-transparent"></div>
+                <div className="p-7">
+                  <h3 className="text-2xl font-heading font-extrabold text-[#2d3f47] mb-2">Contact Us</h3>
+                  <p className="text-sm text-[#2d3f47]/60 leading-relaxed mb-6">
+                    Need help choosing a plan or want institutional access? Message us and we'll respond quickly.
+                  </p>
+
+                  {/* Contact Options */}
+                  <div className="space-y-4 mb-8">
+                    {[
+                      { icon: <MessageSquare size={18} className="text-primary" />, label: "Chat on WhatsApp", value: "" },
+                      { icon: <Mail size={18} className="text-primary" />, label: "Email", value: "support@syaanexams.com" },
+                      { icon: <Clock3 size={18} className="text-primary" />, label: "Office Hours", value: "Mon–Sat • 10 AM – 8 PM (PKT)" },
+                    ].map((item, i) => (
+                      <div key={i} className="flex items-center p-3 rounded-xl bg-gray-50 border border-gray-100">
+                        <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center mr-3 shrink-0">{item.icon}</div>
+                        <div>
+                          <p className="text-xs font-bold text-[#2d3f47]/50 uppercase tracking-wider">{item.label}</p>
+                          {item.value && <p className="text-sm font-semibold text-[#2d3f47]">{item.value}</p>}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Contact Form */}
+                  <div className="space-y-3 mb-6">
+                    <input 
+                      type="text" 
+                      placeholder="Full Name" 
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium text-[#2d3f47] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all"
+                      data-testid="input-contact-name"
+                    />
+                    <input 
+                      type="text" 
+                      placeholder="Email or WhatsApp Number" 
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium text-[#2d3f47] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all"
+                      data-testid="input-contact-email"
+                    />
+                    <textarea 
+                      placeholder="Message" 
+                      rows={3} 
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm font-medium text-[#2d3f47] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all resize-none"
+                      data-testid="input-contact-message"
+                    ></textarea>
+                  </div>
+
+                  {/* Buttons */}
+                  <div className="flex gap-3 mb-4">
+                    <button className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-secondary text-white font-bold text-sm hover:bg-[#E57519] transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5" data-testid="btn-send-message">
+                      <Send size={16} /> Send Message
+                    </button>
+                    <button className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl border-2 border-primary text-primary font-bold text-sm hover:bg-primary hover:text-white transition-all" data-testid="btn-whatsapp">
+                      <MessageSquare size={16} /> WhatsApp
+                    </button>
+                  </div>
+
+                  <p className="text-[11px] font-semibold text-gray-400 text-center">Usually replies within 24 hours.</p>
+
+                  {/* Help Chips */}
+                  <div className="flex flex-wrap gap-2 mt-5 pt-5 border-t border-gray-100">
+                    {["Pricing Help", "Supported Exams", "Notes & AI"].map((chip, i) => (
+                      <button key={i} className="text-[11px] font-bold text-primary bg-primary/5 border border-primary/15 px-3 py-1.5 rounded-lg hover:bg-primary/10 transition-colors">
+                        {chip}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* RIGHT: FAQs Accordion */}
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }}
+              className="lg:col-span-7 order-1 lg:order-2"
+            >
+              <div className="bg-white rounded-2xl p-4 md:p-8 border border-gray-100 shadow-sm">
+                <Accordion type="single" collapsible className="w-full">
+                  {[
+                    { q: "Which exams do you support?", a: "We currently support targeted preparation for FCPS, MBBS, USMLE, MRCP, AMC, and NRE with specific patterns for each." },
+                    { q: "Do I get explanations for every MCQ?", a: "Yes, every single question features a detailed, step-by-step explanation detailing why the correct answer is right, and why the others are wrong." },
+                    { q: "Are notes included in all plans?", a: "Yes! High-yield notes and AI-assisted topic notes are included across all subscription durations." },
+                    { q: "What is AI Topic Notes?", a: "Our AI processes vast amounts of medical literature to provide you with concise, easy-to-read, and highly testable bullet points for rapid revision." },
+                    { q: "Can I practice by topic and difficulty?", a: "Absolutely. You can filter questions by system, module, or specific topic, and choose between Beginner, Intermediate, or Advanced difficulty levels." },
+                    { q: "Do you have full-length mock exams?", a: "Yes, our 'Timed Mock Exam' mode simulates the exact format, timer, and pressure of the real exams." },
+                    { q: "How do analytics help me improve?", a: "Our analytics track your accuracy over time, identify your weakest subjects in a heatmap, and suggest specifically what you should revise next." },
+                  ].map((faq, i) => (
+                    <AccordionItem key={i} value={`item-${i}`} className="border-b border-gray-100 last:border-0">
+                      <AccordionTrigger className="text-left font-semibold text-[#2d3f47] hover:text-primary transition-colors py-5 text-[15px]">
+                        {faq.q}
+                      </AccordionTrigger>
+                      <AccordionContent className="text-[#2d3f47]/65 leading-relaxed pb-5 text-sm">
+                        {faq.a}
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
+              </div>
+            </motion.div>
+
+          </div>
         </div>
       </section>
       {/* SECTION 9: FOOTER */}

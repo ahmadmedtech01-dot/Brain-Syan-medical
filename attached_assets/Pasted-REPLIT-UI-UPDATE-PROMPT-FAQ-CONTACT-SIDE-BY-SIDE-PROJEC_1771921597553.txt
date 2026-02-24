@@ -1,0 +1,106 @@
+REPLIT UI UPDATE PROMPT (FAQ + CONTACT SIDE-BY-SIDE)
+PROJECT: SYAN EXAMS Landing Page
+TASK: Update ONLY the FAQ section layout:
+- One side: “Contact Us” panel
+- Other side: Existing FAQs accordion
+
+STRICT RULES:
+1) Do NOT change any other section on the page.
+2) Keep existing FAQ questions + accordion behavior unchanged.
+3) Only restructure this section into a 2-column layout and add a Contact Us card.
+4) Use SYAN brand colors exactly.
+
+====================================================
+BRAND COLORS (MUST USE EXACT)
+====================================================
+SYAN Orange:  #FE821F
+SYAN Teal:    #2DB1A6
+Charcoal:     #2D3F47
+Background:   #FFFFFF
+Light gray: borders/dividers only
+
+====================================================
+NEW SECTION LAYOUT
+====================================================
+SECTION ID: keep id="faqs" (or existing id) unchanged.
+
+Desktop / Large screens:
+- 2-column grid layout (gap 24–32px)
+LEFT COLUMN (40%): Contact Us panel
+RIGHT COLUMN (60%): FAQs accordion (existing)
+
+Tablet:
+- 2 columns if space allows; otherwise stack with FAQs first, Contact second.
+
+Mobile:
+- Stack vertically:
+  1) FAQs accordion
+  2) Contact Us panel
+Ensure spacing stays premium and not cramped.
+
+====================================================
+RIGHT COLUMN: FAQs (KEEP AS IS)
+====================================================
+- Keep the same FAQ title: “Frequently Asked Questions”
+- Keep the same question list and accordion UI behavior.
+- Only minor styling allowed (border radius/shadow) to match new section.
+
+====================================================
+LEFT COLUMN: CONTACT US PANEL (ADD NEW)
+====================================================
+Create a premium “Contact Us” card:
+
+Card Style:
+- White background, soft shadow, 16–18px radius
+- Subtle border light gray
+- Small top accent line in Teal
+- Orange highlight for primary button
+
+Content inside Contact Card:
+Title (Charcoal, bold): “Contact Us”
+Subtitle (muted charcoal):
+“Need help choosing a plan or want institutional access? Message us and we’ll respond quickly.”
+
+Add 3 contact option rows (icon + label + value):
+1) WhatsApp
+   “Chat on WhatsApp”
+2) Email
+   “support@syaanexams.com” (use placeholder if real email not available)
+3) Office Hours
+   “Mon–Sat • 10 AM – 8 PM (PKT)”
+
+Add a compact contact form (simple, clean inputs):
+- Full Name
+- Email or WhatsApp Number
+- Message (textarea)
+
+Buttons:
+Primary (Orange filled): “Send Message”
+Secondary (Teal outline): “WhatsApp Now”
+(If form submission wiring is not available, keep buttons as UI only with clear intent.)
+
+Trust note under buttons (small text):
+“Usually replies within 24 hours.”
+
+Add mini FAQ help chips at bottom (clickable UI anchors):
+- “Pricing Help”
+- “Supported Exams”
+- “Notes & AI”
+Clicking chips scrolls to relevant FAQ item or expands that accordion item (optional; if not implementing, keep as visual only).
+
+====================================================
+MICRO-INTERACTIONS
+====================================================
+- Card hover: slight lift + subtle shadow
+- Button hover: gentle lift
+- Input focus: Teal ring
+- Keep everything minimal and professional (no loud gradients)
+
+====================================================
+OUTPUT REQUIREMENT
+====================================================
+Provide updated JSX/TSX + Tailwind code for ONLY this section:
+- A responsive 2-column layout
+- Left Contact Us panel (with form + buttons)
+- Right FAQ accordion (existing, unchanged)
+Do not edit any other components or sections.
