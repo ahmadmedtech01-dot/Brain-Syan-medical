@@ -1,0 +1,117 @@
+GOOGLE STITCH / UI UPDATE PROMPT  
+PROJECT: SYAN EXAMS – Landing Page Enhancement  
+TASK: Add Right-Side Counters Section  
+IMPORTANT: DO NOT MODIFY EXISTING QUIZ SCREEN DESIGN (LEFT SIDE MUST REMAIN EXACTLY SAME)
+
+====================================================
+STRICT INSTRUCTIONS (NO OTHER CHANGES)
+====================================================
+1) DO NOT change the existing quiz interface design shown.
+2) DO NOT modify layout, spacing, typography, buttons, colors, or structure of the quiz screen.
+3) Keep the entire current quiz UI EXACTLY as it is on the LEFT side.
+4) Only ADD a new section on the RIGHT side.
+5) No other design changes anywhere on the page.
+
+====================================================
+LAYOUT REQUIREMENT
+====================================================
+Create a 2-column layout:
+
+LEFT COLUMN (60% width on desktop):
+- Keep the existing quiz interface exactly the same.
+- No spacing adjustments.
+- No resizing of components.
+- It should look identical to the current screenshot.
+
+RIGHT COLUMN (40% width on desktop):
+- Create a modern statistics / counter panel.
+- Vertically centered relative to quiz card.
+- Clean, premium medical-tech style.
+- Fully responsive (stack below quiz on mobile).
+
+====================================================
+BRAND COLORS (USE EXACT)
+====================================================
+SYAN Orange: #FE821F
+SYAN Teal: #2DB1A6
+MedTech Charcoal: #2D3F47
+Background: #FFFFFF
+Light gray only for subtle dividers.
+
+====================================================
+RIGHT SIDE CONTENT (COUNTER SECTION)
+====================================================
+
+Title (Charcoal, bold):
+"Trusted by Thousands of Medical Aspirants"
+
+Subtitle (slightly muted charcoal):
+"Massive question bank. Real exam experience. Proven scale."
+
+Create animated number counters (count-up animation on scroll):
+
+1️⃣ FCPS  
+30K+ MCQs
+
+2️⃣ MBBS  
+20K+ MCQs
+
+3️⃣ AMC  
+14K+ MCQs
+
+4️⃣ MRCP  
+15K+ MCQs
+
+5️⃣ TOTAL QUESTION BANK  
+100K+ MCQs  
+(This card slightly larger, highlighted with Teal border + subtle Orange glow)
+
+6️⃣ ACTIVE USERS  
+5K+ Students  
+(Orange accent badge: “Growing Daily”)
+
+====================================================
+DESIGN STYLE FOR COUNTERS
+====================================================
+- Use clean card layout (rounded 16px corners).
+- Soft shadow.
+- Teal top border accent.
+- Large bold numbers (Teal).
+- Small label text in Charcoal.
+- On hover: subtle lift + shadow increase.
+- Numbers animate from 0 to target when section enters viewport.
+
+Layout options:
+Desktop:
+2 columns × 3 rows grid of statistic cards.
+
+Mobile:
+Single column stacked cards below quiz screen.
+
+====================================================
+EXTRA MICRO DESIGN DETAILS
+====================================================
+- Add subtle dotted vertical divider between left and right columns (light gray).
+- Keep spacing premium and balanced.
+- No heavy gradients.
+- Minimal and professional.
+
+====================================================
+RESPONSIVE RULE
+====================================================
+Desktop: Side-by-side layout.
+Tablet: 50/50 split.
+Mobile: Quiz screen first, counters below.
+
+====================================================
+FINAL OUTPUT
+====================================================
+Generate only:
+- Two-column layout with left quiz unchanged.
+- Right animated statistics section.
+- Fully responsive.
+- Using only brand colors.
+- No additional features.
+- No UI redesign of quiz.
+
+This is a surgical UI addition only.

@@ -439,78 +439,132 @@ export default function Home() {
             ))}
           </div>
 
-          {/* Quiz Exam Screen Mockup */}
+          {/* Quiz Exam Screen Mockup & Counters */}
           <motion.div 
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="max-w-4xl mx-auto"
+            className="w-full"
           >
             <div className="text-center mb-10">
               <h3 className="text-2xl font-heading font-bold text-[#2d3f47] mb-2">Experience the Real Exam Interface</h3>
               <p className="text-[#2d3f47]/60">Familiarize yourself with the actual testing environment before exam day.</p>
             </div>
 
-            <div className="bg-white rounded-2xl shadow-xl shadow-gray-200/50 border border-gray-100 overflow-hidden flex flex-col">
-              {/* Top Bar */}
-              <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-gray-50/50">
-                <div className="flex items-center space-x-4">
-                  <div className="flex flex-col">
-                    <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">Question</span>
-                    <span className="font-bold text-[#2d3f47]">12 <span className="text-gray-400 font-medium">/ 50</span></span>
+            <div className="flex flex-col lg:flex-row gap-12 items-center lg:items-stretch">
+              
+              {/* LEFT COLUMN: QUIZ SCREEN (UNCHANGED) */}
+              <div className="w-full lg:w-[60%] bg-white rounded-2xl shadow-xl shadow-gray-200/50 border border-gray-100 overflow-hidden flex flex-col relative z-10 shrink-0">
+                {/* Top Bar */}
+                <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-gray-50/50">
+                  <div className="flex items-center space-x-4">
+                    <div className="flex flex-col">
+                      <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">Question</span>
+                      <span className="font-bold text-[#2d3f47]">12 <span className="text-gray-400 font-medium">/ 50</span></span>
+                    </div>
+                    <div className="h-8 w-px bg-gray-200"></div>
+                    <div className="flex items-center text-[#2d3f47] font-semibold">
+                      <Timer size={18} className="mr-2 text-primary" />
+                      02:45:10
+                    </div>
                   </div>
-                  <div className="h-8 w-px bg-gray-200"></div>
-                  <div className="flex items-center text-[#2d3f47] font-semibold">
-                    <Timer size={18} className="mr-2 text-primary" />
-                    02:45:10
+                  <button className="px-4 py-2 rounded-lg bg-red-50 text-red-600 text-sm font-bold hover:bg-red-100 transition-colors">
+                    Finish Exam
+                  </button>
+                </div>
+
+                {/* Question Area */}
+                <div className="p-8 md:p-10 flex-grow">
+                  <div className="mb-8">
+                    <h4 className="text-lg md:text-xl font-medium text-[#2d3f47] leading-relaxed">
+                      A 45-year-old male presents to the emergency department with sudden onset, severe tearing chest pain that radiates to his back. His blood pressure is 180/110 mmHg in the right arm and 140/90 mmHg in the left arm. A diastolic murmur is heard over the right sternal border. What is the most appropriate initial diagnostic imaging modality?
+                    </h4>
+                  </div>
+
+                  {/* Options */}
+                  <div className="space-y-3">
+                    {[
+                      "Transthoracic echocardiogram (TTE)",
+                      "CT angiography (CTA) of the chest",
+                      "Magnetic resonance angiography (MRA)",
+                      "Chest X-ray (CXR)"
+                    ].map((option, idx) => (
+                      <div 
+                        key={idx} 
+                        className={`flex items-start p-4 rounded-xl border-2 transition-all cursor-pointer ${idx === 1 ? 'border-primary bg-primary/5' : 'border-gray-100 hover:border-gray-200 bg-white'}`}
+                      >
+                        <div className={`flex items-center justify-center w-6 h-6 rounded-full border-2 mr-4 shrink-0 mt-0.5 ${idx === 1 ? 'border-primary bg-primary' : 'border-gray-300'}`}>
+                          {idx === 1 && <div className="w-2 h-2 rounded-full bg-white"></div>}
+                        </div>
+                        <span className={`text-[15px] font-medium ${idx === 1 ? 'text-[#2d3f47]' : 'text-[#2d3f47]/80'}`}>{option}</span>
+                      </div>
+                    ))}
                   </div>
                 </div>
-                <button className="px-4 py-2 rounded-lg bg-red-50 text-red-600 text-sm font-bold hover:bg-red-100 transition-colors">
-                  Finish Exam
-                </button>
+
+                {/* Bottom Bar */}
+                <div className="px-6 py-4 border-t border-gray-100 bg-gray-50/50 flex flex-col sm:flex-row justify-between items-center gap-4">
+                  <button className="flex items-center text-sm font-bold text-gray-500 hover:text-gray-700 transition-colors">
+                    <Bookmark size={16} className="mr-2" /> Mark for Review
+                  </button>
+                  <div className="flex space-x-3 w-full sm:w-auto">
+                    <button className="flex-1 sm:flex-none px-6 py-2.5 rounded-xl border border-gray-200 text-[#2d3f47] font-bold hover:bg-gray-100 transition-colors">
+                      Previous
+                    </button>
+                    <button className="flex-1 sm:flex-none px-8 py-2.5 rounded-xl bg-primary text-white font-bold hover:bg-primary/90 transition-colors shadow-sm">
+                      Next
+                    </button>
+                  </div>
+                </div>
               </div>
 
-              {/* Question Area */}
-              <div className="p-8 md:p-10 flex-grow">
-                <div className="mb-8">
-                  <h4 className="text-lg md:text-xl font-medium text-[#2d3f47] leading-relaxed">
-                    A 45-year-old male presents to the emergency department with sudden onset, severe tearing chest pain that radiates to his back. His blood pressure is 180/110 mmHg in the right arm and 140/90 mmHg in the left arm. A diastolic murmur is heard over the right sternal border. What is the most appropriate initial diagnostic imaging modality?
-                  </h4>
+              {/* Dotted Divider (Desktop only) */}
+              <div className="hidden lg:block w-px border-l-2 border-dotted border-gray-200 self-stretch my-8 shrink-0"></div>
+
+              {/* RIGHT COLUMN: STATISTICS & COUNTERS */}
+              <div className="w-full lg:w-[40%] flex flex-col justify-center shrink-0">
+                <div className="mb-8 text-center lg:text-left">
+                  <h3 className="text-2xl md:text-3xl font-heading font-extrabold text-[#2d3f47] mb-3">
+                    Trusted by Thousands of Medical Aspirants
+                  </h3>
+                  <p className="text-[#2d3f47]/70 font-medium">
+                    Massive question bank. Real exam experience. Proven scale.
+                  </p>
                 </div>
 
-                {/* Options */}
-                <div className="space-y-3">
+                <div className="grid grid-cols-2 gap-4 mb-4">
                   {[
-                    "Transthoracic echocardiogram (TTE)",
-                    "CT angiography (CTA) of the chest",
-                    "Magnetic resonance angiography (MRA)",
-                    "Chest X-ray (CXR)"
-                  ].map((option, idx) => (
-                    <div 
-                      key={idx} 
-                      className={`flex items-start p-4 rounded-xl border-2 transition-all cursor-pointer ${idx === 1 ? 'border-primary bg-primary/5' : 'border-gray-100 hover:border-gray-200 bg-white'}`}
-                    >
-                      <div className={`flex items-center justify-center w-6 h-6 rounded-full border-2 mr-4 shrink-0 mt-0.5 ${idx === 1 ? 'border-primary bg-primary' : 'border-gray-300'}`}>
-                        {idx === 1 && <div className="w-2 h-2 rounded-full bg-white"></div>}
-                      </div>
-                      <span className={`text-[15px] font-medium ${idx === 1 ? 'text-[#2d3f47]' : 'text-[#2d3f47]/80'}`}>{option}</span>
+                    { exam: "FCPS", count: "30K+" },
+                    { exam: "MBBS", count: "20K+" },
+                    { exam: "AMC", count: "14K+" },
+                    { exam: "MRCP", count: "15K+" }
+                  ].map((stat, i) => (
+                    <div key={i} className="bg-white rounded-2xl p-5 border-t-4 border-t-primary shadow-sm hover:shadow-md hover:-translate-y-1 border-x border-b border-gray-100 transition-all duration-300">
+                      <div className="text-3xl font-extrabold text-primary mb-1">{stat.count}</div>
+                      <div className="text-sm font-bold text-[#2d3f47]">{stat.exam} MCQs</div>
                     </div>
                   ))}
                 </div>
-              </div>
 
-              {/* Bottom Bar */}
-              <div className="px-6 py-4 border-t border-gray-100 bg-gray-50/50 flex flex-col sm:flex-row justify-between items-center gap-4">
-                <button className="flex items-center text-sm font-bold text-gray-500 hover:text-gray-700 transition-colors">
-                  <Bookmark size={16} className="mr-2" /> Mark for Review
-                </button>
-                <div className="flex space-x-3 w-full sm:w-auto">
-                  <button className="flex-1 sm:flex-none px-6 py-2.5 rounded-xl border border-gray-200 text-[#2d3f47] font-bold hover:bg-gray-100 transition-colors">
-                    Previous
-                  </button>
-                  <button className="flex-1 sm:flex-none px-8 py-2.5 rounded-xl bg-primary text-white font-bold hover:bg-primary/90 transition-colors shadow-sm">
-                    Next
-                  </button>
+                {/* Highlighted Total Stats */}
+                <div className="space-y-4 mt-2">
+                  <div className="bg-white rounded-2xl p-6 border border-primary/20 shadow-md shadow-primary/5 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 relative overflow-hidden group">
+                    <div className="absolute top-0 right-0 w-32 h-32 bg-secondary/10 rounded-bl-full opacity-50 group-hover:opacity-100 transition-opacity"></div>
+                    <div className="relative z-10">
+                      <div className="text-4xl font-extrabold text-primary mb-2">100K+</div>
+                      <div className="text-sm font-bold text-[#2d3f47] uppercase tracking-wide">Total Question Bank</div>
+                    </div>
+                  </div>
+
+                  <div className="bg-white rounded-2xl p-6 border-t-4 border-t-secondary border-x border-b border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 flex justify-between items-center">
+                    <div>
+                      <div className="text-3xl font-extrabold text-[#2d3f47] mb-1">5K+</div>
+                      <div className="text-sm font-bold text-[#2d3f47]/60">Active Students</div>
+                    </div>
+                    <div className="bg-secondary/10 text-secondary text-xs font-extrabold px-3 py-1.5 rounded-full border border-secondary/20 uppercase tracking-wide">
+                      Growing Daily
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
