@@ -690,88 +690,302 @@ export default function Home() {
       </section>
 
       {/* SECTION 5: ANALYTICS */}
-      <section id="analytics" className="py-24 bg-white">
+      <section id="analytics" className="py-24 bg-white relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div {...fadeInUp} className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-4xl font-heading font-bold mb-4">Your progress, explained clearly</h2>
-            <p className="text-lg text-foreground/60">Stop guessing. Know exactly what to study next with our powerful analytics engine.</p>
+          {/* Header Row */}
+          <motion.div {...fadeInUp} className="text-center max-w-4xl mx-auto mb-16">
+            <h2 className="text-3xl md:text-5xl font-heading font-extrabold mb-6 text-[#2d3f47]">Your progress, explained clearly</h2>
+            <p className="text-lg md:text-xl text-foreground/70 mb-8 leading-relaxed">
+              Stop guessing. Know exactly what to revise next with smart analytics built for FCPS, MBBS, USMLE, MRCP, AMC & NRE.
+            </p>
+            
+            {/* Badges */}
+            <div className="flex flex-wrap justify-center gap-3">
+              {[
+                "Topic Heatmap", "Time-per-MCQ", "Weakness Map", "Mock Trends", "Difficulty Insights"
+              ].map((badge, i) => (
+                <span key={i} className="px-4 py-1.5 rounded-full bg-primary/5 text-primary border border-primary/20 text-sm font-bold shadow-sm">
+                  {badge}
+                </span>
+              ))}
+            </div>
           </motion.div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+          {/* Main Content: 2-Column Layout */}
+          <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-start">
             
-            {/* Cards Grid */}
-            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {/* LEFT (65%): Analytics Preview Grid */}
+            <div className="w-full lg:w-[65%] grid gap-6 shrink-0">
+              
+              {/* Row 1 */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/* 1) Weak Topic Heatmap */}
+                <motion.div 
+                  initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }}
+                  className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm hover:shadow-md transition-shadow relative group"
+                >
+                  <div className="absolute top-4 right-4 bg-primary/10 text-primary text-[10px] font-extrabold px-2 py-1 rounded uppercase tracking-wider">Live Preview</div>
+                  <div className="flex items-center mb-6">
+                    <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mr-4 shrink-0">
+                      <Activity className="text-primary" size={20} />
+                    </div>
+                    <h4 className="font-bold text-lg text-[#2d3f47]">Weak Topic Heatmap</h4>
+                  </div>
+                  
+                  <div className="grid grid-cols-4 gap-2 mb-4">
+                    {/* Mock Heatmap Tiles */}
+                    {[
+                      { bg: "bg-red-400", name: "Cardio", val: "42%" },
+                      { bg: "bg-orange-300", name: "Resp", val: "61%" },
+                      { bg: "bg-green-400", name: "Neuro", val: "85%" },
+                      { bg: "bg-primary", name: "Renal", val: "78%" },
+                      { bg: "bg-orange-400", name: "Endo", val: "55%" },
+                      { bg: "bg-green-500", name: "GI", val: "92%" },
+                      { bg: "bg-red-500", name: "Hemat", val: "38%" },
+                      { bg: "bg-primary/80", name: "ID", val: "71%" },
+                    ].map((tile, i) => (
+                      <div key={i} className={`h-10 rounded-lg ${tile.bg} opacity-90 relative group/tile cursor-help transition-transform hover:scale-105`}>
+                         <div className="absolute -top-10 left-1/2 -translate-x-1/2 bg-[#2d3f47] text-white text-xs font-bold py-1 px-2 rounded opacity-0 group-hover/tile:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-20 shadow-xl">
+                            {tile.name}: {tile.val}
+                         </div>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="flex justify-between text-[11px] font-bold text-gray-400 uppercase tracking-widest">
+                    <span>Needs Revision</span>
+                    <span>Strong</span>
+                  </div>
+                </motion.div>
+
+                {/* 2) Accuracy Trend */}
+                <motion.div 
+                  initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}
+                  className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm hover:shadow-md transition-shadow relative"
+                >
+                  <div className="flex items-center justify-between mb-6">
+                    <div className="flex items-center">
+                      <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mr-4 shrink-0">
+                        <BarChart3 className="text-primary" size={20} />
+                      </div>
+                      <h4 className="font-bold text-lg text-[#2d3f47]">Accuracy Trend</h4>
+                    </div>
+                    <span className="text-green-500 text-sm font-bold bg-green-50 px-2 py-1 rounded">+9%</span>
+                  </div>
+                  
+                  <div className="h-24 w-full relative mt-4">
+                    <svg className="w-full h-full overflow-visible" viewBox="0 0 100 40" preserveAspectRatio="none">
+                      {/* Grid lines */}
+                      <line x1="0" y1="10" x2="100" y2="10" stroke="#f3f4f6" strokeWidth="0.5" />
+                      <line x1="0" y1="20" x2="100" y2="20" stroke="#f3f4f6" strokeWidth="0.5" />
+                      <line x1="0" y1="30" x2="100" y2="30" stroke="#f3f4f6" strokeWidth="0.5" />
+                      
+                      {/* Animated Line */}
+                      <motion.polyline 
+                        initial={{ pathLength: 0 }}
+                        whileInView={{ pathLength: 1 }}
+                        transition={{ duration: 1.5, ease: "easeOut" }}
+                        points="0,35 15,28 30,30 45,18 60,22 80,12 100,5" 
+                        fill="none" 
+                        stroke="#2DB1A6" 
+                        strokeWidth="3" 
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                      
+                      {/* Data Points */}
+                      {[
+                        {x: 0, y: 35}, {x: 15, y: 28}, {x: 30, y: 30}, {x: 45, y: 18}, 
+                        {x: 60, y: 22}, {x: 80, y: 12}, {x: 100, y: 5}
+                      ].map((point, i) => (
+                        <motion.circle 
+                          key={i}
+                          initial={{ opacity: 0, scale: 0 }}
+                          whileInView={{ opacity: 1, scale: 1 }}
+                          transition={{ delay: 1 + (i * 0.1) }}
+                          cx={point.x} 
+                          cy={point.y} 
+                          r="3" 
+                          fill="white" 
+                          stroke="#2DB1A6" 
+                          strokeWidth="2" 
+                        />
+                      ))}
+                    </svg>
+                  </div>
+                  <div className="flex justify-between text-[10px] font-bold text-gray-400 mt-2">
+                    <span>Mon</span><span>Wed</span><span>Fri</span><span>Sun</span>
+                  </div>
+                </motion.div>
+              </div>
+
+              {/* Row 2 */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/* 3) Time per Question */}
+                <motion.div 
+                  initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.3 }}
+                  className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-center"
+                >
+                  <div className="flex items-center mb-6">
+                    <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mr-4 shrink-0">
+                      <Timer className="text-primary" size={20} />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-lg text-[#2d3f47]">Time per Question</h4>
+                      <p className="text-xs font-semibold text-gray-500 mt-0.5">Avg: 52s • Slow: Neuro, Pharma</p>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-3">
+                    {[
+                      { label: "Cardio", width: "40%", val: "45s", color: "bg-primary" },
+                      { label: "Neuro", width: "85%", val: "82s", color: "bg-orange-400" },
+                      { label: "Pharma", width: "95%", val: "90s", color: "bg-red-400" }
+                    ].map((bar, i) => (
+                      <div key={i} className="flex items-center text-sm font-semibold">
+                        <span className="w-14 text-gray-500">{bar.label}</span>
+                        <div className="flex-1 h-3 bg-gray-100 rounded-full mx-3 overflow-hidden">
+                          <motion.div 
+                            initial={{ width: 0 }} whileInView={{ width: bar.width }} transition={{ duration: 1, delay: 0.5 }}
+                            className={`h-full rounded-full ${bar.color}`}
+                          ></motion.div>
+                        </div>
+                        <span className="w-8 text-right text-[#2d3f47]">{bar.val}</span>
+                      </div>
+                    ))}
+                  </div>
+                </motion.div>
+
+                {/* 4) Difficulty Breakdown */}
+                <motion.div 
+                  initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.4 }}
+                  className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-center"
+                >
+                  <div className="flex items-center mb-6">
+                    <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mr-4 shrink-0">
+                      <Layers className="text-primary" size={20} />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-lg text-[#2d3f47]">Difficulty Breakdown</h4>
+                      <p className="text-xs font-semibold text-gray-500 mt-0.5">Hard questions drive rank</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex h-5 w-full rounded-full overflow-hidden mb-3">
+                     <motion.div initial={{ width: 0 }} whileInView={{ width: "50%" }} transition={{ duration: 1 }} className="bg-primary"></motion.div>
+                     <motion.div initial={{ width: 0 }} whileInView={{ width: "33%" }} transition={{ duration: 1, delay: 0.2 }} className="bg-secondary"></motion.div>
+                     <motion.div initial={{ width: 0 }} whileInView={{ width: "17%" }} transition={{ duration: 1, delay: 0.4 }} className="bg-red-400"></motion.div>
+                  </div>
+                  
+                  <div className="flex justify-between text-xs font-bold text-gray-600">
+                    <span className="flex items-center"><div className="w-2 h-2 rounded-full bg-primary mr-1.5"></div>Easy (50%)</span>
+                    <span className="flex items-center"><div className="w-2 h-2 rounded-full bg-secondary mr-1.5"></div>Med (33%)</span>
+                    <span className="flex items-center"><div className="w-2 h-2 rounded-full bg-red-400 mr-1.5"></div>Hard (17%)</span>
+                  </div>
+                </motion.div>
+              </div>
+
+              {/* Row 3: Mistake Bank (Desktop only optional, showing it as a full width card) */}
               <motion.div 
-                {...fadeInUp}
-                className="bg-gray-50 rounded-3xl p-6 border border-gray-100"
+                 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.5 }}
+                 className="hidden md:flex bg-white rounded-2xl p-5 border border-gray-200 shadow-sm items-center justify-between hover:shadow-md transition-shadow"
               >
-                <h4 className="font-bold mb-4 flex items-center"><Activity className="mr-2 text-secondary" size={20}/> Weak Topic Heatmap</h4>
-                <div className="grid grid-cols-4 gap-2 h-32">
-                  {/* Fake heatmap tiles */}
-                  {[...Array(16)].map((_, i) => (
-                    <div key={i} className={`rounded-md ${['bg-red-400', 'bg-orange-300', 'bg-green-400', 'bg-teal-400', 'bg-gray-200'][Math.floor(Math.random() * 5)]} opacity-80`}></div>
-                  ))}
-                </div>
+                 <div className="flex items-center">
+                    <div className="w-10 h-10 rounded-xl bg-red-50 flex items-center justify-center mr-4 shrink-0">
+                      <AlertTriangle className="text-red-500" size={20} />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-[#2d3f47]">Mistake Bank Insights</h4>
+                      <p className="text-sm font-medium text-gray-500">Repeated mistakes: 18 • Top topic: Cardio</p>
+                    </div>
+                 </div>
+                 <button className="text-secondary font-bold text-sm hover:underline flex items-center">
+                    Review Mistakes <ChevronRight size={16} className="ml-1" />
+                 </button>
               </motion.div>
 
-              <div className="grid grid-rows-2 gap-6">
-                 <motion.div 
-                  initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }}
-                  className="bg-gray-50 rounded-3xl p-6 border border-gray-100 flex flex-col justify-center"
-                 >
-                    <h4 className="font-bold mb-2 flex items-center"><BarChart3 className="mr-2 text-primary" size={20}/> Accuracy Trends</h4>
-                    <div className="h-12 w-full border-b-2 border-l-2 border-gray-200 relative">
-                      <svg className="w-full h-full" viewBox="0 0 100 40" preserveAspectRatio="none">
-                        <polyline points="0,35 20,25 40,30 60,15 80,20 100,5" fill="none" stroke="currentColor" strokeWidth="2" className="text-primary" />
-                      </svg>
-                    </div>
-                 </motion.div>
-
-                 <motion.div 
-                  initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}
-                  className="bg-gray-50 rounded-3xl p-6 border border-gray-100"
-                 >
-                    <h4 className="font-bold mb-3 flex items-center"><Layers className="mr-2 text-purple-500" size={20}/> Difficulty Breakdown</h4>
-                    <div className="flex h-4 w-full rounded-full overflow-hidden">
-                       <div className="bg-green-400 w-1/2"></div>
-                       <div className="bg-orange-400 w-1/3"></div>
-                       <div className="bg-red-400 w-1/6"></div>
-                    </div>
-                    <div className="flex justify-between mt-2 text-xs text-foreground/60 font-medium">
-                      <span>Easy (50%)</span>
-                      <span>Med (33%)</span>
-                      <span>Hard (17%)</span>
-                    </div>
-                 </motion.div>
-              </div>
             </div>
 
-            {/* List */}
-            <motion.div 
-              {...fadeInUp} transition={{ delay: 0.3 }}
-              className="lg:col-span-4 flex flex-col justify-center"
-            >
-              <ul className="space-y-4 mb-8">
+            {/* RIGHT (35%): Features + CTA */}
+            <div className="w-full lg:w-[35%] flex flex-col justify-center">
+              
+              {/* Stacked Feature Cards */}
+              <div className="space-y-4 mb-8">
+                {[
+                  {
+                    title: "Know Your Weak Topics",
+                    desc: "Heatmap shows where you lose marks—by system & topic.",
+                    metric: "Weak topics detected instantly",
+                    icon: <Target size={20} className="text-primary" />
+                  },
+                  {
+                    title: "Improve Faster",
+                    desc: "Track accuracy + speed across weeks and mocks.",
+                    metric: "Measure real improvement",
+                    icon: <TrendingUp size={20} className="text-primary" />
+                  },
+                  {
+                    title: "Personalized Revision Plan",
+                    desc: "Get focused revision suggestions from your own performance.",
+                    metric: "Study what matters next",
+                    icon: <Lightbulb size={20} className="text-primary" />
+                  }
+                ].map((feature, i) => (
+                  <motion.div 
+                    key={i}
+                    initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 + (i * 0.1) }}
+                    className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all group"
+                  >
+                    <div className="flex items-start mb-2">
+                      <div className="p-2 bg-primary/5 rounded-lg mr-4 group-hover:scale-110 transition-transform">
+                        {feature.icon}
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-[#2d3f47] text-lg">{feature.title}</h4>
+                        <p className="text-sm text-gray-500 mt-1 leading-relaxed">{feature.desc}</p>
+                      </div>
+                    </div>
+                    <div className="mt-3 ml-14 flex items-center text-xs font-bold text-primary bg-primary/5 px-3 py-1.5 rounded-md w-fit">
+                      <CheckCircle2 size={12} className="mr-1.5" />
+                      {feature.metric}
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+
+              {/* Short Bullet List */}
+              <motion.ul 
+                initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.6 }}
+                className="space-y-3 mb-8 pl-2"
+              >
                 {[
                   "Accuracy by topic & system",
-                  "Time per question analysis",
-                  "Improvement over weeks",
-                  "Detailed strength/weakness map",
-                  "Personalized revision suggestions"
+                  "Time-per-question analysis",
+                  "Mock exam trend tracking",
+                  "Strength vs weakness map"
                 ].map((item, i) => (
-                  <li key={i} className="flex items-center text-foreground/80 font-medium">
+                  <li key={i} className="flex items-center text-sm font-semibold text-gray-600">
                     <div className="w-1.5 h-1.5 rounded-full bg-secondary mr-3 shrink-0"></div>
                     {item}
                   </li>
                 ))}
-              </ul>
+              </motion.ul>
               
-              <Link href="/analytics">
-                <a className="inline-flex justify-center items-center px-6 py-3 rounded-full text-white bg-secondary font-bold hover:bg-secondary/90 transition-all w-fit" data-testid="btn-see-analytics">
-                  See My Analytics
-                </a>
-              </Link>
-            </motion.div>
+              {/* CTA Container */}
+              <motion.div initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.7 }}>
+                <Link href="/analytics">
+                  <a className="w-full flex justify-center items-center px-8 py-4 rounded-xl text-white bg-secondary font-extrabold text-lg hover:bg-[#E57519] transition-all shadow-lg shadow-secondary/30 hover:shadow-secondary/50 hover:-translate-y-1" data-testid="btn-see-analytics">
+                    See My Analytics
+                  </a>
+                </Link>
+                <div className="text-center mt-3">
+                  <p className="text-xs font-bold text-gray-400">Works best after 1–2 mocks.</p>
+                  <p className="text-[10px] font-semibold text-gray-300 mt-1 flex items-center justify-center">
+                    <Zap size={10} className="mr-1" /> Fast loading analytics with smart caching
+                  </p>
+                </div>
+              </motion.div>
+
+            </div>
 
           </div>
         </div>

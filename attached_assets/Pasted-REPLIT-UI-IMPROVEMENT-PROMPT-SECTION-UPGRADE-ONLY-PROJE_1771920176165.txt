@@ -1,0 +1,155 @@
+REPLIT UI IMPROVEMENT PROMPT (SECTION UPGRADE ONLY)
+PROJECT: SYAN EXAMS Landing Page
+SECTION: “Your progress, explained clearly” (Analytics Section)
+
+ROLE:
+You are a senior UI/UX engineer + product designer. Improve ONLY this analytics section to look more premium, more informative, and more conversion-focused, while keeping the overall page style clean and medical-tech.
+
+IMPORTANT:
+- Modify ONLY this section (do not change navbar, hero, pricing, or other sections).
+- Keep layout concept similar (analytics preview cards + bullet benefits + CTA) but upgrade visuals, graphs, and feature cards.
+- Must be responsive and performant.
+
+====================================================
+1) BRAND COLORS (MUST USE)
+====================================================
+SYAN Orange:  #FE821F  (CTA + highlights)
+SYAN Teal:    #2DB1A6  (graphs + accents)
+Charcoal:     #2D3F47  (text)
+Background:   #FFFFFF
+Light Gray:   very subtle borders/dividers only
+
+====================================================
+2) SECTION GOALS
+====================================================
+A) Make analytics feel “real” and advanced (not generic).
+B) Show 4–6 key analytics widgets students care about.
+C) Add “feature cards” that explain what they get.
+D) Strong CTA: “See My Analytics”
+E) Add “cache / fast” messaging subtly (optimized analytics experience).
+
+====================================================
+3) NEW SECTION STRUCTURE (REPLACE CURRENT WITH THIS)
+====================================================
+
+[Top Header Row]
+- Title (large): “Your progress, explained clearly”
+- Subtitle: “Stop guessing. Know exactly what to revise next with smart analytics built for FCPS, MBBS, USMLE, MRCP, AMC & NRE.”
+
+Add small badges under subtitle (pill chips):
+- “Topic Heatmap”
+- “Time-per-MCQ”
+- “Weakness Map”
+- “Mock Trends”
+- “Difficulty Insights”
+
+----------------------------------------------------
+[Main Content: 2-Column Layout]
+LEFT (≈65%):
+A) Analytics Preview Grid (2 rows)
+Row 1:
+1) “Weak Topic Heatmap” (large card)
+   - Heatmap tiles (8–12 tiles) labeled: Cardio, Resp, Neuro, Renal, Endo, GI, Hemat, ID
+   - Legend: Weak → Strong (use subtle gradient with Teal/Orange only, no extra colors)
+   - Hover tooltip style: “Accuracy 42% • Needs revision”
+
+2) “Accuracy Trend (Last 7 days)” (medium card)
+   - Clean line chart (Teal line)
+   - 7 points + subtle axis labels
+   - Show a small stat: “+9% this week”
+
+Row 2:
+3) “Time per Question” (medium card)
+   - Mini bar chart (Teal bars)
+   - Show “Avg: 52s” and “Slow topics: Neuro, Pharma”
+
+4) “Difficulty Breakdown” (medium card)
+   - Segmented progress bar (Easy/Med/Hard)
+   - Show percentages
+   - Add micro-text: “Hard questions drive rank”
+
+Add a 3rd row (optional on desktop; collapses on mobile):
+5) “Mistake Bank Insights” (small card)
+   - “Repeated mistakes: 18”
+   - “Top repeating topic: Cardio”
+   - Button link style: “Review Mistakes →”
+
+RIGHT (≈35%):
+B) Benefit + Feature Cards Column
+- Replace plain bullet list with 3 stacked “feature cards” + short bullets
+
+Feature Card 1 (icon + title):
+“Know Your Weak Topics”
+- Text: “Heatmap shows where you lose marks—by system & topic.”
+- Mini metric: “Weak topics detected instantly”
+
+Feature Card 2:
+“Improve Faster”
+- Text: “Track accuracy + speed across weeks and mocks.”
+- Mini metric: “Measure real improvement”
+
+Feature Card 3:
+“Personalized Revision Plan”
+- Text: “Get focused revision suggestions from your own performance.”
+- Mini metric: “Study what matters next”
+
+Under feature cards, keep a short bullet list (max 4 bullets):
+- Accuracy by topic & system
+- Time-per-question analysis
+- Mock exam trend tracking
+- Strength vs weakness map
+
+CTA Button (large):
+“See My Analytics”
+- Filled Orange (#FE821F), rounded, shadow, hover lift
+- Subtext under button (small, muted):
+“Works best after 1–2 mocks.”
+
+====================================================
+4) VISUAL UPGRADES (MUST)
+====================================================
+- Use consistent card style: white card, light gray border, soft shadow, 16px radius.
+- Add subtle top-left icon badge in each card (Teal outline icon).
+- Add “Live Preview” small tag on top of analytics grid (Teal pill).
+- Add micro animations:
+  - cards slightly lift on hover
+  - charts animate on first view (simple line draw / bar grow)
+
+====================================================
+5) “CACHE / FAST” NOTE (SUBTLE)
+====================================================
+Add a small line under subtitle or near CTA:
+“Fast loading analytics with smart caching for smooth performance.”
+(Keep it subtle; no technical jargon.)
+
+====================================================
+6) RESPONSIVE RULES
+====================================================
+- Desktop: 2 columns (65/35)
+- Tablet: stack with analytics grid first, feature cards second
+- Mobile:
+  - Title + subtitle
+  - Heatmap card (full width)
+  - Trend + Time + Difficulty stacked
+  - Feature cards stacked
+  - CTA full width
+
+====================================================
+7) IMPLEMENTATION HINTS (FOR REPLIT DEV)
+====================================================
+- Use a lightweight chart library (Recharts or Chart.js) OR simple SVG charts if you prefer.
+- Avoid heavy dependencies.
+- Ensure section has unique id="analytics" for navbar scroll.
+- Keep spacing consistent with rest of page.
+
+====================================================
+OUTPUT REQUIREMENT
+====================================================
+Return the improved analytics section UI (JSX/TSX + Tailwind preferred), including:
+- Updated layout
+- New analytics cards
+- Charts placeholders or minimal demo data
+- Feature cards + CTA
+- Brand colors applied correctly
+
+Do NOT change any other section.
