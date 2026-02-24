@@ -475,70 +475,79 @@ export default function Home() {
 
             <div className="flex flex-col lg:flex-row gap-12 items-center lg:items-stretch">
               
-              {/* LEFT COLUMN: QUIZ SCREEN (UNCHANGED) */}
-              <div className="w-full lg:w-[60%] bg-white rounded-2xl shadow-xl shadow-gray-200/50 border border-gray-100 overflow-hidden flex flex-col relative z-10 shrink-0">
+              {/* LEFT COLUMN: QUIZ SCREEN */}
+              <motion.div 
+                initial="initial"
+                whileInView="whileInView"
+                viewport={{ once: true, margin: "-50px" }}
+                variants={staggerContainer}
+                className="w-full lg:w-[60%] bg-white rounded-2xl shadow-xl shadow-gray-200/50 border border-gray-100 overflow-hidden flex flex-col relative z-10 shrink-0"
+              >
                 {/* Top Bar */}
-                <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-gray-50/50">
-                  <div className="flex items-center space-x-4">
+                <motion.div variants={fadeInUp} className="flex items-center justify-between px-6 py-5 border-b border-gray-100/80">
+                  <div className="flex items-center space-x-6">
                     <div className="flex flex-col">
-                      <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">Question</span>
+                      <span className="text-[10px] font-extrabold text-gray-400 uppercase tracking-widest mb-0.5">Question</span>
                       <span className="font-bold text-[#2d3f47]">12 <span className="text-gray-400 font-medium">/ 50</span></span>
                     </div>
-                    <div className="h-8 w-px bg-gray-200"></div>
-                    <div className="flex items-center text-[#2d3f47] font-semibold">
+                    <div className="h-10 w-px bg-gray-200/60"></div>
+                    <div className="flex items-center text-[#2d3f47] font-semibold tracking-wide">
                       <Timer size={18} className="mr-2 text-primary" />
                       02:45:10
                     </div>
                   </div>
-                  <button className="px-4 py-2 rounded-lg bg-red-50 text-red-600 text-sm font-bold hover:bg-red-100 transition-colors">
+                  <button className="px-5 py-2 rounded-xl bg-red-50 text-red-600 text-sm font-bold hover:bg-red-100 transition-colors">
                     Finish Exam
                   </button>
-                </div>
+                </motion.div>
 
                 {/* Question Area */}
-                <div className="p-8 md:p-10 flex-grow">
-                  <div className="mb-8">
-                    <h4 className="text-lg md:text-xl font-medium text-[#2d3f47] leading-relaxed">
+                <div className="p-8 md:p-10 flex-grow flex flex-col">
+                  <motion.div variants={fadeInUp} className="mb-10">
+                    <h4 className="text-[17px] md:text-[19px] font-medium text-[#2d3f47] leading-[1.7]">
                       A 45-year-old male presents to the emergency department with sudden onset, severe tearing chest pain that radiates to his back. His blood pressure is 180/110 mmHg in the right arm and 140/90 mmHg in the left arm. A diastolic murmur is heard over the right sternal border. What is the most appropriate initial diagnostic imaging modality?
                     </h4>
-                  </div>
+                  </motion.div>
 
                   {/* Options */}
-                  <div className="space-y-3">
+                  <div className="space-y-4 flex-grow">
                     {[
                       "Transthoracic echocardiogram (TTE)",
                       "CT angiography (CTA) of the chest",
                       "Magnetic resonance angiography (MRA)",
                       "Chest X-ray (CXR)"
                     ].map((option, idx) => (
-                      <div 
-                        key={idx} 
-                        className={`flex items-start p-4 rounded-xl border-2 transition-all cursor-pointer ${idx === 1 ? 'border-primary bg-primary/5' : 'border-gray-100 hover:border-gray-200 bg-white'}`}
+                      <motion.div 
+                        key={idx}
+                        variants={fadeInUp}
+                        whileHover={{ scale: 1.01, transition: { duration: 0.2 } }}
+                        whileTap={{ scale: 0.99 }}
+                        className={`flex items-center p-5 rounded-2xl border-2 transition-all cursor-pointer group ${idx === 1 ? 'border-primary bg-primary/[0.03]' : 'border-gray-100/80 hover:border-gray-200 bg-white shadow-sm hover:shadow-md'}`}
                       >
-                        <div className={`flex items-center justify-center w-6 h-6 rounded-full border-2 mr-4 shrink-0 mt-0.5 ${idx === 1 ? 'border-primary bg-primary' : 'border-gray-300'}`}>
-                          {idx === 1 && <div className="w-2 h-2 rounded-full bg-white"></div>}
+                        <div className={`flex items-center justify-center w-6 h-6 rounded-full border-2 mr-5 shrink-0 transition-colors ${idx === 1 ? 'border-primary bg-primary' : 'border-gray-200 group-hover:border-gray-300 bg-white'}`}>
+                          {idx === 1 && <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} className="w-2.5 h-2.5 rounded-full bg-white"></motion.div>}
                         </div>
-                        <span className={`text-[15px] font-medium ${idx === 1 ? 'text-[#2d3f47]' : 'text-[#2d3f47]/80'}`}>{option}</span>
-                      </div>
+                        <span className={`text-[15px] ${idx === 1 ? 'text-[#2d3f47] font-semibold' : 'text-[#2d3f47]/80 font-medium group-hover:text-[#2d3f47]'}`}>{option}</span>
+                      </motion.div>
                     ))}
                   </div>
                 </div>
 
                 {/* Bottom Bar */}
-                <div className="px-6 py-4 border-t border-gray-100 bg-gray-50/50 flex flex-col sm:flex-row justify-between items-center gap-4">
-                  <button className="flex items-center text-sm font-bold text-gray-500 hover:text-gray-700 transition-colors">
-                    <Bookmark size={16} className="mr-2" /> Mark for Review
+                <motion.div variants={fadeInUp} className="px-8 py-5 border-t border-gray-100/80 flex flex-col sm:flex-row justify-between items-center gap-4">
+                  <button className="flex items-center text-sm font-semibold text-gray-400 hover:text-gray-600 transition-colors group">
+                    <Bookmark size={18} className="mr-2.5 group-hover:fill-gray-200 transition-colors" /> Mark for Review
                   </button>
                   <div className="flex space-x-3 w-full sm:w-auto">
-                    <button className="flex-1 sm:flex-none px-6 py-2.5 rounded-xl border border-gray-200 text-[#2d3f47] font-bold hover:bg-gray-100 transition-colors">
+                    <button className="flex-1 sm:flex-none px-7 py-3 rounded-2xl border border-gray-200 text-[#2d3f47] font-bold hover:bg-gray-50 transition-colors">
                       Previous
                     </button>
-                    <button className="flex-1 sm:flex-none px-8 py-2.5 rounded-xl bg-primary text-white font-bold hover:bg-primary/90 transition-colors shadow-sm">
+                    <button className="flex-1 sm:flex-none px-9 py-3 rounded-2xl bg-primary text-white font-bold hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20 hover:shadow-primary/30 hover:-translate-y-0.5">
                       Next
                     </button>
                   </div>
-                </div>
-              </div>
+                </motion.div>
+              </motion.div>
 
               {/* Dotted Divider (Desktop only) */}
               <div className="hidden lg:block w-px border-l-2 border-dotted border-gray-200 self-stretch my-8 shrink-0"></div>
