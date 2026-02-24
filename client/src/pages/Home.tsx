@@ -384,28 +384,36 @@ export default function Home() {
                 icon: PlayCircle, 
                 desc: "Instant explanation toggle. Learn while you solve at your own pace.",
                 color: "bg-blue-500",
-                preview: "Toggle explanations instantly"
+                preview: "Toggle explanations instantly",
+                accent: "from-blue-500/10 to-transparent",
+                border: "hover:border-blue-200"
               },
               { 
                 id: "Timed Mock Exam", 
                 icon: Clock, 
                 desc: "Exam timer, full-length simulation. Get your score & rank.",
                 color: "bg-secondary",
-                preview: "02:45:10 remaining"
+                preview: "02:45:10 remaining",
+                accent: "from-secondary/10 to-transparent",
+                border: "hover:border-secondary/30"
               },
               { 
                 id: "Topic Test", 
                 icon: Layers, 
                 desc: "Select specific topics for quick tests and targeted revision.",
                 color: "bg-purple-500",
-                preview: "Cardiology • 25 MCQs"
+                preview: "Cardiology • 25 MCQs",
+                accent: "from-purple-500/10 to-transparent",
+                border: "hover:border-purple-200"
               },
               { 
                 id: "Revision Mode", 
                 icon: RotateCcw, 
                 desc: "Re-attempt wrong & bookmarked questions to improve weak areas.",
                 color: "bg-primary",
-                preview: "Reviewing 42 mistakes"
+                preview: "Reviewing 42 mistakes",
+                accent: "from-primary/10 to-transparent",
+                border: "hover:border-primary/30"
               },
             ].map((mode, i) => (
               <motion.div 
@@ -414,25 +422,31 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ delay: i * 0.1, duration: 0.5 }}
-                className="group flex flex-col p-8 rounded-3xl bg-white border border-gray-100 shadow-sm hover:shadow-xl hover:shadow-primary/5 transition-all"
+                className={`group flex flex-col p-8 rounded-3xl bg-white border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden ${mode.border}`}
                 data-testid={`card-mode-${i}`}
               >
-                <div className="flex items-start justify-between mb-8">
+                <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl ${mode.accent} rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-500`}></div>
+                
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between mb-8 relative z-10">
                   <div>
-                    <div className="w-14 h-14 rounded-2xl bg-gray-50 flex items-center justify-center text-foreground mb-4 group-hover:scale-110 transition-transform">
-                      <mode.icon size={28} className="text-primary" />
+                    <div className={`w-14 h-14 rounded-2xl bg-gray-50 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-white shadow-sm transition-all duration-300`}>
+                      <mode.icon size={28} className={`text-gray-400 group-hover:text-gray-900 transition-colors ${i===1?'group-hover:text-secondary':i===3?'group-hover:text-primary':''}`} />
                     </div>
-                    <h3 className="text-2xl font-heading font-bold">{mode.id}</h3>
+                    <h3 className="text-2xl font-heading font-bold group-hover:text-primary transition-colors">{mode.id}</h3>
                   </div>
                   
                   {/* Mini UI Preview Badge */}
-                  <div className="hidden sm:flex items-center px-4 py-2 rounded-full bg-gray-50 border border-gray-100 text-xs font-semibold text-foreground/70">
-                    <span className={`w-2 h-2 rounded-full ${mode.color} mr-2`}></span>
+                  <div className="hidden sm:flex items-center px-4 py-2 mt-2 sm:mt-0 rounded-full bg-gray-50 border border-gray-100 text-xs font-semibold text-foreground/70 group-hover:bg-white group-hover:shadow-sm transition-all">
+                    <span className={`w-2.5 h-2.5 rounded-full ${mode.color} mr-2 shadow-sm ${mode.color.replace('bg-', 'shadow-')}/40`}></span>
                     {mode.preview}
                   </div>
                 </div>
                 
-                <p className="text-foreground/70 text-lg leading-relaxed mt-auto">{mode.desc}</p>
+                <p className="text-foreground/70 text-lg leading-relaxed mt-auto relative z-10">{mode.desc}</p>
+                
+                <div className="mt-8 pt-6 border-t border-gray-50 flex items-center text-sm font-semibold text-foreground/50 group-hover:text-primary transition-colors cursor-pointer relative z-10 w-fit">
+                  Explore Mode <ChevronRight size={16} className="ml-1 group-hover:translate-x-1 transition-transform" />
+                </div>
               </motion.div>
             ))}
           </div>
