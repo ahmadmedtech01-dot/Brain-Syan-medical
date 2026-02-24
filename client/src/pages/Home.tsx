@@ -783,7 +783,7 @@ export default function Home() {
         <div className="absolute top-0 right-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[80px] -z-10"></div>
         <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-secondary/10 rounded-full blur-[80px] -z-10"></div>
         
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <motion.div {...fadeInUp} className="mb-16">
             <h2 className="text-3xl md:text-4xl font-heading font-bold mb-4">Built for serious exam prep</h2>
             <p className="text-foreground/60 font-semibold tracking-wider text-sm uppercase flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -793,56 +793,165 @@ export default function Home() {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 px-4">
+          <div className="relative w-full overflow-hidden py-4 -mx-4 px-4">
+            <motion.div 
+              className="flex space-x-6 w-max"
+              animate={{
+                x: ["0%", "-50%"]
+              }}
+              transition={{
+                duration: 40,
+                ease: "linear",
+                repeat: Infinity,
+              }}
+            >
+              {/* Duplicate the array twice for seamless infinite scrolling */}
+              {[...Array(2)].map((_, arrayIndex) => (
+                <div key={arrayIndex} className="flex space-x-6">
+                  {[
+                    { 
+                      quote: "Explanations are crisp and exam-focused. It cut my revision time in half.", 
+                      exam: "FCPS Part 1 Candidate",
+                      initials: "FC",
+                      name: "Sarah Johnson",
+                      color: "bg-teal-50 text-teal-700 ring-teal-100"
+                    },
+                    { 
+                      quote: "Analytics helped me find weak topics I didn't even know I had. Extremely precise.", 
+                      exam: "USMLE Step 1 Student",
+                      initials: "US",
+                      name: "Michael Chen",
+                      color: "bg-orange-50 text-orange-700 ring-orange-100"
+                    },
+                    { 
+                      quote: "Mock mode feels exactly like real exam pressure. Best practice interface I've used.", 
+                      exam: "MRCP Candidate",
+                      initials: "MR",
+                      name: "Elena Rodriguez",
+                      color: "bg-blue-50 text-blue-700 ring-blue-100"
+                    },
+                    { 
+                      quote: "The AI topic boost gave me summaries that perfectly matched the real exam questions.", 
+                      exam: "AMC Candidate",
+                      initials: "AM",
+                      name: "David Smith",
+                      color: "bg-purple-50 text-purple-700 ring-purple-100"
+                    },
+                    { 
+                      quote: "I've tried 4 different Q-banks and this is by far the most clinically accurate one.", 
+                      exam: "MBBS Student",
+                      initials: "MB",
+                      name: "Aisha Patel",
+                      color: "bg-rose-50 text-rose-700 ring-rose-100"
+                    },
+                    { 
+                      quote: "The mistake bank feature is a lifesaver for the last 2 weeks of prep.", 
+                      exam: "NRE Candidate",
+                      initials: "NR",
+                      name: "James Wilson",
+                      color: "bg-indigo-50 text-indigo-700 ring-indigo-100"
+                    },
+                    { 
+                      quote: "Topic-wise practice allowed me to master Cardiology before moving to Neuro.", 
+                      exam: "USMLE Step 2 CS",
+                      initials: "US",
+                      name: "Hassan Ali",
+                      color: "bg-emerald-50 text-emerald-700 ring-emerald-100"
+                    },
+                    { 
+                      quote: "Absolutely worth the investment. I passed my exams on the first attempt.", 
+                      exam: "FCPS Part 2 Candidate",
+                      initials: "FC",
+                      name: "Olivia Brown",
+                      color: "bg-cyan-50 text-cyan-700 ring-cyan-100"
+                    }
+                  ].map((testimonial, i) => (
+                    <div 
+                      key={`${arrayIndex}-${i}`}
+                      className="w-[350px] md:w-[400px] shrink-0 bg-white p-8 rounded-3xl shadow-lg shadow-gray-200/40 border border-gray-100 text-left relative group hover:-translate-y-2 transition-transform duration-300"
+                    >
+                      <div className="relative z-10 h-full flex flex-col">
+                        <div className="flex text-secondary mb-6">
+                          {[...Array(5)].map((_, j) => <Star key={j} size={18} fill="currentColor" className="mr-1 drop-shadow-sm" />)}
+                        </div>
+                        
+                        <p className="text-[15px] font-medium text-[#2d3f47] mb-8 leading-relaxed italic">
+                          "{testimonial.quote}"
+                        </p>
+                        
+                        <div className="flex items-center mt-auto pt-6 border-t border-gray-50">
+                          <div className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg mr-4 ring-2 ${testimonial.color}`}>
+                            {testimonial.initials}
+                          </div>
+                          <div>
+                            <h4 className="text-sm font-bold text-foreground">{testimonial.name}</h4>
+                            <span className="text-xs font-semibold text-foreground/50">{testimonial.exam}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </motion.div>
+            
+            {/* Gradient overlays for smooth fading on edges */}
+            <div className="absolute top-0 bottom-0 left-0 w-32 bg-gradient-to-r from-[#f2fafa] to-transparent z-20 pointer-events-none"></div>
+            <div className="absolute top-0 bottom-0 right-0 w-32 bg-gradient-to-l from-[#f2fafa] to-transparent z-20 pointer-events-none"></div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION: OUR TEAM */}
+      <section className="py-24 bg-white relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div {...fadeInUp} className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-3xl md:text-4xl font-heading font-bold mb-4">Meet the Team</h2>
+            <p className="text-lg text-foreground/60 leading-relaxed">
+              We are a group of medical professionals and technologists dedicated to making exam preparation more accessible, accurate, and efficient for students worldwide.
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              { 
-                quote: "Explanations are crisp and exam-focused. It cut my revision time in half.", 
-                exam: "FCPS Part 1 Candidate",
-                initials: "FC",
-                color: "bg-teal-50 text-teal-700 ring-teal-100"
+              {
+                name: "Dr. Sarah Johnson",
+                role: "Chief Medical Officer",
+                desc: "Former examiner with 15+ years of experience in medical education and curriculum design.",
+                color: "from-teal-100 to-teal-50"
               },
-              { 
-                quote: "Analytics helped me find weak topics I didn't even know I had. Extremely precise.", 
-                exam: "USMLE Step 1 Student",
-                initials: "US",
-                color: "bg-orange-50 text-orange-700 ring-orange-100"
+              {
+                name: "Michael Chen",
+                role: "Lead Product Designer",
+                desc: "Obsessed with creating intuitive learning interfaces that reduce cognitive load during study sessions.",
+                color: "from-orange-100 to-orange-50"
               },
-              { 
-                quote: "Mock mode feels exactly like real exam pressure. Best practice interface I've used.", 
-                exam: "MRCP Candidate",
-                initials: "MR",
-                color: "bg-blue-50 text-blue-700 ring-blue-100"
+              {
+                name: "Dr. Elena Rodriguez",
+                role: "Head of Content",
+                desc: "Manages our team of 50+ specialized physicians who curate and verify every single question.",
+                color: "from-blue-100 to-blue-50"
               }
-            ].map((testimonial, i) => (
+            ].map((member, i) => (
               <motion.div 
                 key={i}
-                initial={{ opacity: 0, y: 30 }} 
-                whileInView={{ opacity: 1, y: 0 }} 
-                viewport={{ once: true }} 
-                transition={{ delay: i * 0.15, duration: 0.6 }}
-                className={`bg-white p-8 rounded-[2rem] shadow-xl shadow-gray-200/40 border border-white text-left relative group hover:-translate-y-2 transition-transform duration-300 ${i === 1 ? 'md:-translate-y-6 md:hover:-translate-y-8' : ''}`}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.15 }}
+                className="bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 group"
               >
-                {/* Large quote mark behind */}
-                <Quote size={80} className="absolute top-6 right-6 text-gray-100 -z-0 rotate-12 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6" />
-                
-                <div className="relative z-10 h-full flex flex-col">
-                  <div className="flex text-secondary mb-6">
-                    {[...Array(5)].map((_, j) => <Star key={j} size={18} fill="currentColor" className="mr-1 drop-shadow-sm" />)}
-                  </div>
-                  
-                  <p className="text-xl font-medium text-foreground mb-8 leading-relaxed">
-                    "{testimonial.quote}"
-                  </p>
-                  
-                  <div className="flex items-center mt-auto pt-6 border-t border-gray-50">
-                    <div className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg mr-4 ring-4 ${testimonial.color}`}>
-                      {testimonial.initials}
-                    </div>
-                    <div>
-                      <h4 className="text-sm font-bold text-foreground">Verified User</h4>
-                      <span className="text-xs font-semibold text-foreground/50">{testimonial.exam}</span>
+                <div className={`h-32 bg-gradient-to-br ${member.color} relative`}>
+                  <div className="absolute -bottom-12 left-8 w-24 h-24 bg-white rounded-2xl p-2 shadow-sm">
+                    <div className="w-full h-full bg-gray-200 rounded-xl flex items-center justify-center font-heading font-bold text-gray-400 text-2xl">
+                      {member.name.split(' ').map(n => n[0]).join('').substring(0, 2)}
                     </div>
                   </div>
+                </div>
+                <div className="pt-16 pb-8 px-8">
+                  <h3 className="text-xl font-bold text-[#2d3f47] mb-1 group-hover:text-primary transition-colors">{member.name}</h3>
+                  <p className="text-secondary font-semibold text-sm mb-4">{member.role}</p>
+                  <p className="text-[#2d3f47]/70 text-sm leading-relaxed">{member.desc}</p>
                 </div>
               </motion.div>
             ))}
