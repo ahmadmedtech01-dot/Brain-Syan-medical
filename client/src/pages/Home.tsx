@@ -27,6 +27,9 @@ import {
   ListTodo,
   Timer,
   ListChecks,
+  AlertTriangle,
+  TrendingUp,
+  Lightbulb,
 } from "lucide-react";
 import {
   Accordion,
