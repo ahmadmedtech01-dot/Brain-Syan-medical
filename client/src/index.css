@@ -92,3 +92,18 @@
   0%, 100% { transform: translate(0, 0); opacity: 0.6; }
   50% { transform: translate(-30px, 20px); opacity: 1; }
 }
+
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-hero-float {
+  animation: hero-float 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-float {
+    animation: none;
+  }
+}

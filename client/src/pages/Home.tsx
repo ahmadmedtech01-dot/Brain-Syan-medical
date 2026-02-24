@@ -45,6 +45,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import dashboardImg from "@assets/image_1771917310056.png";
+import heroHeartImg from "@assets/ChatGPT_Image_Feb_7,_2026,_12_43_49_AM_1771945785551.png";
 import notesImg from "@/assets/images/notes-mockup.png";
 
 interface Particle {
@@ -585,24 +586,24 @@ export default function Home() {
               </div>
             </motion.div>
 
-            {/* Right Visual */}
+            {/* Right Visual — 3D Heart */}
             <motion.div 
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="relative lg:h-[600px] flex items-center justify-center"
+              className="relative flex items-center justify-center"
             >
-              <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 to-secondary/10 rounded-[40px] transform rotate-3 scale-105 -z-10"></div>
-              <img 
-                src={dashboardImg} 
-                alt="Student Dashboard Mockup" 
-                className="w-full max-w-lg object-contain drop-shadow-2xl rounded-3xl border border-white/20"
-                data-testid="img-dashboard-mockup"
-              />
-              
-              {/* Floating accents */}
-              <div className="absolute -top-6 -right-6 w-24 h-24 bg-secondary/10 rounded-full blur-xl"></div>
-              <div className="absolute -bottom-8 -left-8 w-32 h-32 bg-primary/20 rounded-full blur-2xl"></div>
+              <div className="absolute w-[280px] h-[280px] md:w-[360px] md:h-[360px] lg:w-[440px] lg:h-[440px] bg-teal-400/15 rounded-full blur-3xl -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+              <div className="absolute w-[200px] h-[200px] md:w-[260px] md:h-[260px] lg:w-[320px] lg:h-[320px] bg-orange-400/10 rounded-full blur-3xl -z-10 top-[60%] left-[40%] -translate-x-1/2 -translate-y-1/2"></div>
+
+              <div className="animate-hero-float">
+                <img 
+                  src={heroHeartImg} 
+                  alt="SYAN MedTech 3D Heart" 
+                  className="w-[260px] sm:w-[320px] md:w-[420px] lg:w-[520px] object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.15)] md:rotate-[-2deg]"
+                  data-testid="img-hero-heart"
+                />
+              </div>
             </motion.div>
             
           </div>
