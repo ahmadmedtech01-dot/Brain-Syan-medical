@@ -975,11 +975,6 @@ export default function Home() {
               
               {/* CTA Container */}
               <motion.div initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.7 }}>
-                <Link href="/analytics">
-                  <a className="w-full flex justify-center items-center px-8 py-4 rounded-xl text-white bg-secondary font-extrabold text-lg hover:bg-[#E57519] transition-all shadow-lg shadow-secondary/30 hover:shadow-secondary/50 hover:-translate-y-1" data-testid="btn-see-analytics">
-                    See My Analytics
-                  </a>
-                </Link>
                 <div className="text-center mt-3">
                   <p className="text-xs font-bold text-gray-400">Works best after 1–2 mocks.</p>
                   <p className="text-[10px] font-semibold text-gray-300 mt-1 flex items-center justify-center">
