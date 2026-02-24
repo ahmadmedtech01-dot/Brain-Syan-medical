@@ -1,6 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "wouter";
-import { motion } from "framer-motion";
+import { motion, useInView, useMotionValue, useTransform, animate } from "framer-motion";
 import {
   Menu,
   X,
@@ -50,6 +50,28 @@ const staggerContainer = {
   viewport: { once: true, margin: "-100px" },
   transition: { staggerChildren: 0.1 },
 };
+
+function AnimatedCounter({ from = 0, to, duration = 2 }: { from?: number; to: number; duration?: number }) {
+  const nodeRef = useRef<HTMLSpanElement>(null);
+  const isInView = useInView(nodeRef, { once: true, margin: "-50px" });
+
+  useEffect(() => {
+    if (isInView && nodeRef.current) {
+      const controls = animate(from, to, {
+        duration,
+        ease: "easeOut",
+        onUpdate(value) {
+          if (nodeRef.current) {
+            nodeRef.current.textContent = Math.round(value).toString();
+          }
+        },
+      });
+      return () => controls.stop();
+    }
+  }, [from, to, duration, isInView]);
+
+  return <span ref={nodeRef}>{from}</span>;
+}
 
 export default function Home() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -534,37 +556,62 @@ export default function Home() {
 
                 <div className="grid grid-cols-2 gap-4 mb-4">
                   {[
-                    { exam: "FCPS", count: "30K+" },
-                    { exam: "MBBS", count: "20K+" },
-                    { exam: "AMC", count: "14K+" },
-                    { exam: "MRCP", count: "15K+" }
+                    { exam: "FCPS", count: 30 },
+                    { exam: "MBBS", count: 20 },
+                    { exam: "AMC", count: 14 },
+                    { exam: "MRCP", count: 15 }
                   ].map((stat, i) => (
-                    <div key={i} className="bg-white rounded-2xl p-5 border-t-4 border-t-primary shadow-sm hover:shadow-md hover:-translate-y-1 border-x border-b border-gray-100 transition-all duration-300">
-                      <div className="text-3xl font-extrabold text-primary mb-1">{stat.count}</div>
+                    <motion.div 
+                      key={i} 
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.1 * i, duration: 0.5 }}
+                      className="bg-white rounded-2xl p-5 border-t-4 border-t-primary shadow-sm hover:shadow-md hover:-translate-y-1 border-x border-b border-gray-100 transition-all duration-300"
+                    >
+                      <div className="text-3xl font-extrabold text-primary mb-1">
+                        <AnimatedCounter to={stat.count} />K+
+                      </div>
                       <div className="text-sm font-bold text-[#2d3f47]">{stat.exam} MCQs</div>
-                    </div>
+                    </motion.div>
                   ))}
                 </div>
 
                 {/* Highlighted Total Stats */}
                 <div className="space-y-4 mt-2">
-                  <div className="bg-white rounded-2xl p-6 border border-primary/20 shadow-md shadow-primary/5 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 relative overflow-hidden group">
+                  <motion.div 
+                    initial={{ opacity: 0, x: 20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.4, duration: 0.5 }}
+                    className="bg-white rounded-2xl p-6 border border-primary/20 shadow-md shadow-primary/5 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 relative overflow-hidden group"
+                  >
                     <div className="absolute top-0 right-0 w-32 h-32 bg-secondary/10 rounded-bl-full opacity-50 group-hover:opacity-100 transition-opacity"></div>
                     <div className="relative z-10">
-                      <div className="text-4xl font-extrabold text-primary mb-2">100K+</div>
+                      <div className="text-4xl font-extrabold text-primary mb-2">
+                        <AnimatedCounter to={100} duration={2.5} />K+
+                      </div>
                       <div className="text-sm font-bold text-[#2d3f47] uppercase tracking-wide">Total Question Bank</div>
                     </div>
-                  </div>
+                  </motion.div>
 
-                  <div className="bg-white rounded-2xl p-6 border-t-4 border-t-secondary border-x border-b border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 flex justify-between items-center">
+                  <motion.div 
+                    initial={{ opacity: 0, x: 20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.5, duration: 0.5 }}
+                    className="bg-white rounded-2xl p-6 border-t-4 border-t-secondary border-x border-b border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 flex justify-between items-center"
+                  >
                     <div>
-                      <div className="text-3xl font-extrabold text-[#2d3f47] mb-1">5K+</div>
+                      <div className="text-3xl font-extrabold text-[#2d3f47] mb-1">
+                        <AnimatedCounter to={5} duration={1.5} />K+
+                      </div>
                       <div className="text-sm font-bold text-[#2d3f47]/60">Active Students</div>
                     </div>
                     <div className="bg-secondary/10 text-secondary text-xs font-extrabold px-3 py-1.5 rounded-full border border-secondary/20 uppercase tracking-wide">
                       Growing Daily
                     </div>
-                  </div>
+                  </motion.div>
                 </div>
               </div>
             </div>
