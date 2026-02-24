@@ -1,0 +1,231 @@
+GOOGLE STITCH / UI GENERATOR PROMPT (USER LANDING PAGE + NAVIGATION)
+PROJECT: SYAN EXAMS — User Landing Page (Web)
+
+ROLE:
+You are a senior UI/UX designer for a medical exam-prep product. Create a modern, premium, conversion-focused landing page for STUDENTS/USERS (NOT admin). This page must highlight user-facing features: MCQs, exam modes, explanations, analytics, AI topic notes, high-yield notes, quizzes by difficulty level, performance tracking, and supported exams (FCPS, MBBS, USMLE, MRCP, AMC, NRE). Include smooth scrolling navigation and CTA routing.
+
+========================================
+1) BRAND COLORS (MUST USE EXACT)
+========================================
+SYAN Orange (Primary CTA):   #FE821F
+SYAN Teal (Primary Brand):   #2DB1A6
+MedTech Charcoal (Text):     #2D3F47
+Background:                 #FFFFFF
+Neutrals: very light gray for borders/dividers only
+
+Style:
+- Clean medical-tech, premium, student-friendly
+- Rounded corners 14–18px, soft shadows
+- Minimal gradients: subtle Teal glow + small Orange accent in hero only
+- High readability (Charcoal for text)
+
+Typography:
+- Headings bold, modern
+- Body medium, calm, clean
+- Avoid clutter, use whitespace smartly
+
+========================================
+2) NAVIGATION (MUST HAVE “NAVIGATOR FUNCTION”)
+========================================
+Sticky top navbar with:
+Left: SYAN EXAMS wordmark (SYAN in Teal, EXAMS in Charcoal, tiny Orange dot)
+Center menu items (smooth scroll to sections):
+1) Features
+2) Exam Modes
+3) Notes + AI Topics
+4) Analytics
+5) Pricing
+6) FAQs
+Right:
+- “Login” (Teal outline) -> route: /login
+- “Start Free” (Orange filled) -> route: /start (or /signup if needed)
+
+Navigator behavior:
+A) Clicking navbar items smoothly scrolls to correct section with offset for sticky navbar.
+B) On scroll, highlight active section (Teal underline + Orange dot).
+C) Mobile hamburger menu opens full-width dropdown with same links + CTAs.
+D) Add in-page “Back to top” mini floating button on scroll (Teal circle + Orange arrow).
+
+========================================
+3) CORE POSITIONING (USER-FOCUSED)
+========================================
+Product promise:
+“Everything you need to prepare, practice, and improve—MCQs, high-yield notes, smart explanations, exam modes, and analytics.”
+
+Target exams (must show clearly):
+FCPS • MBBS • USMLE • MRCP • AMC • NRE
+
+Tone:
+Confident, motivating, high-trust, student-first.
+
+========================================
+4) PAGE SECTIONS (MUST BUILD ALL)
+========================================
+
+SECTION 1 — HERO (Above the fold)
+Layout: 2-column (stack on mobile)
+Left content:
+- Badge: “For FCPS • MBBS • USMLE • MRCP • AMC • NRE”
+- Big headline:
+  “SYAN EXAMS — Your Complete Medical Exam Prep System”
+- Subheadline (2 lines max):
+  “Practice high-quality MCQs, learn from high-yield notes, get smart explanations, and track progress with powerful analytics.”
+CTAs:
+- Primary: “Start Free Practice” (Orange) -> /start
+- Secondary: “View Plans” (Teal outline) -> scroll to Pricing
+Trust micro-stats row (small cards):
+- “Thousands of MCQs”
+- “High-Yield Notes”
+- “AI Topic Boost”
+- “Detailed Analytics”
+Right visual:
+A sleek student dashboard mock UI:
+- Progress ring
+- “Today’s Targets”
+- Topic-wise chart
+- Recent mock score card
+Use Teal accents + Orange CTA highlights.
+
+SECTION 2 — FEATURES (User Experience Grid)
+Title: “Everything students need to score higher”
+Create a feature grid (8 cards, 2 rows of 4 on desktop; 2 columns on tablet; 1 column on mobile).
+Each card: icon + title + 1–2 lines description + tiny Teal border + Orange micro-accent.
+
+Feature cards MUST include:
+1) Exam-Specific MCQ Banks (FCPS/MBBS/USMLE/MRCP/AMC/NRE)
+2) High-Yield Notes (short, exam-focused, fast revision)
+3) Smart Explanations (clear, stepwise, why correct + why others wrong)
+4) AI Topic Notes (AI-assisted topic summaries & key points; user-friendly)
+5) Topic-wise Practice (learn by system/module/topic for targeted prep)
+6) Difficulty Levels (Beginner → Intermediate → Advanced / FCPS-style)
+7) Performance Analytics (weak areas, accuracy, time, progress)
+8) Bookmarks + Mistake Bank (save weak questions & revise)
+
+SECTION 3 — EXAM MODES (Must feel exciting)
+Title: “Choose how you want to practice”
+Design 4 mode cards (large, premium) with mini UI previews:
+
+MODE A: “Practice Mode”
+- Instant explanation toggle
+- Learn while solving
+
+MODE B: “Timed Mock Exam”
+- Exam timer, full-length simulation
+- Score + rank
+
+MODE C: “Topic Test”
+- Select topics, quick tests
+- Targeted revision
+
+MODE D: “Revision / Mistake Mode”
+- Re-attempt wrong & bookmarked questions
+- Improve weak areas
+
+Include a small “Mode switch” segmented control mock:
+Practice | Mock | Topic | Revision
+
+SECTION 4 — NOTES + AI TOPICS (Dedicated section)
+Title: “High-Yield Notes + AI Topic Boost”
+2-column layout:
+Left: stacked cards:
+- “High-Yield Notes” card (manual curated)
+- “AI Topic Notes” card (AI-assisted summaries)
+- “Quick Revision Sheets” card (bullets, mnemonics, tables)
+Right: a “Topic Notes Viewer” mock:
+- Topic title
+- Bullet points
+- “High Yield” label
+- “AI Boost” label
+- “Save / Download” buttons (visual only)
+Important: Explain user benefit:
+- Faster revision
+- Better retention
+- Exam-focused key points
+Add CTA: “Explore Notes” (Teal outline) -> /notes (or show intent)
+
+SECTION 5 — ANALYTICS (Student-focused)
+Title: “Your progress, explained clearly”
+Show 3 analytics cards with mini visual previews:
+1) Weak Topic Heatmap (topic tiles)
+2) Accuracy + Time Trends (line chart preview)
+3) Difficulty Breakdown (easy/medium/hard)
+Add bullet list:
+- Accuracy by topic/system
+- Time per question
+- Improvement over weeks
+- Strength/weakness map
+- Personalized revision suggestions (non-medical advice, just study suggestions)
+CTA: “See My Analytics” (Orange) -> /analytics (or intent)
+
+SECTION 6 — SOCIAL PROOF / OUTCOMES (Light, credible)
+Title: “Built for serious exam prep”
+Add:
+- “Used by students preparing for FCPS, MBBS, USMLE, MRCP, AMC, NRE”
+- 3 testimonial-style cards (short, realistic, no fake numbers):
+  - “Explanations are crisp and exam-focused…”
+  - “Analytics helped me find weak topics…”
+  - “Mock mode feels like real exam pressure…”
+Keep it minimal and credible.
+
+SECTION 7 — PRICING (MUST: 3 Plans)
+Title: “Simple plans for every student”
+Pricing cards (3):
+1) 3 MONTH PLAN
+2) 6 MONTH PLAN (Best Value highlight)
+3) 1 YEAR PLAN (Most Complete)
+
+Each plan includes:
+- Full access to MCQs (exam-specific)
+- High-yield notes
+- AI topic notes
+- Mock exams + modes
+- Analytics dashboard
+- Bookmarks + mistake bank
+
+Card styling:
+- Best value plan: Teal border + small Orange “Best Value” badge
+Buttons:
+- “Choose 3 Months” / “Choose 6 Months” / “Choose 1 Year”
+Primary button Orange, secondary Teal outline
+Add a small note: “Cancel anytime. Upgrade anytime.” (if appropriate)
+
+SECTION 8 — FAQs
+Accordion with student-centric FAQs:
+- Which exams do you support?
+- Do I get explanations for every MCQ?
+- Are notes included in all plans?
+- What is AI Topic Notes?
+- Can I practice by topic and difficulty?
+- Do you have full-length mock exams?
+- How do analytics help me improve?
+
+SECTION 9 — FOOTER
+- SYAN EXAMS logo + tagline: “Practice. Learn. Improve.”
+- Links:
+  Product: Features, Exam Modes, Notes, Analytics, Pricing
+  Support: Contact, FAQs
+  Legal: Terms, Privacy
+- Buttons: Login (Teal outline) + Start Free (Orange)
+
+========================================
+5) UX DETAILS (IMPORTANT)
+========================================
+- Mobile-first responsive layout
+- Smooth scroll transitions
+- Section spacing consistent
+- Micro-interactions:
+  - hover lift on cards
+  - button hover glow (subtle)
+  - navbar shadow after scroll
+- Keep copy short, punchy, student-friendly (no admin words)
+
+========================================
+6) CONSTRAINTS (STRICT)
+========================================
+- DO NOT mention admin panels, uploading, bulk import, role-based controls.
+- This is purely a USER experience landing page.
+- No lorem ipsum. Use real medical exam-prep copy.
+- Use only brand colors; no random palettes.
+
+OUTPUT REQUIREMENT:
+Generate a complete, modern landing page UI with all sections above, sticky navbar + active section highlighting + mobile menu + CTAs that navigate to routes (/login, /start, /notes, /analytics, /contact) or simulate navigation intent if routing is not available.
