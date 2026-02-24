@@ -233,7 +233,6 @@ export default function Home() {
           </motion.div>
         )}
       </nav>
-
       {/* Floating Back to Top */}
       {isScrolled && (
         <motion.button
@@ -247,7 +246,6 @@ export default function Home() {
           <ArrowUp className="text-secondary group-hover:-translate-y-1 transition-transform" size={20} strokeWidth={3} />
         </motion.button>
       )}
-
       {/* SECTION 1: HERO */}
       <section className="pt-32 pb-20 md:pt-40 md:pb-32 overflow-hidden relative">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[100px] -z-10 pointer-events-none"></div>
@@ -333,7 +331,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* SECTION 2: FEATURES */}
       <section id="features" className="py-24 bg-gray-50/50 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -381,7 +378,6 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
-
       {/* SECTION 3: EXAM MODES */}
       <section id="modes" className="py-24 bg-gray-50/30 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -630,7 +626,6 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
-
       {/* SECTION 4: NOTES + AI TOPICS */}
       <section id="notes" className="py-24 bg-primary/5 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-1/2 h-full bg-primary/10 rounded-l-[100px] -z-10"></div>
@@ -691,9 +686,8 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* SECTION 5: ANALYTICS */}
-      <section id="analytics" className="py-24 bg-white relative">
+      <section id="analytics" className="py-24 bg-white relative pt-[10px] pb-[10px] ml-[0px] mr-[0px] mt-[-30px] mb-[-30px] text-[#304f43]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header Row */}
           <motion.div {...fadeInUp} className="text-center max-w-4xl mx-auto mb-16">
@@ -979,7 +973,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* SECTION 6: SOCIAL PROOF */}
       <section className="py-24 bg-primary/5 border-y border-primary/10 relative overflow-hidden">
         {/* Background decorative elements */}
@@ -1104,7 +1097,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* SECTION: OUR TEAM */}
       <section className="py-24 bg-white relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1161,7 +1153,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* SECTION 7: PRICING */}
       <section id="pricing" className="py-24 bg-white relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1224,7 +1215,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* SECTION 8: FAQs */}
       <section id="faqs" className="py-24 bg-gray-50/50">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1256,7 +1246,6 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
-
       {/* SECTION 9: FOOTER */}
       <footer className="bg-foreground text-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1313,7 +1302,6 @@ export default function Home() {
           </div>
         </div>
       </footer>
-
     </div>
   );
 }
