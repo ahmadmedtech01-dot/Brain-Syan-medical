@@ -1,0 +1,782 @@
+import { useState, useEffect } from "react";
+import { Link } from "wouter";
+import { motion } from "framer-motion";
+import {
+  Menu,
+  X,
+  ArrowUp,
+  CheckCircle2,
+  BookOpen,
+  BrainCircuit,
+  BarChart3,
+  Target,
+  Layers,
+  Activity,
+  Bookmark,
+  ChevronRight,
+  Clock,
+  PlayCircle,
+  RotateCcw,
+  Sparkles,
+  Download,
+  Flame,
+  Award,
+  Zap,
+} from "lucide-react";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import dashboardImg from "@/assets/images/dashboard-mockup.png";
+import notesImg from "@/assets/images/notes-mockup.png";
+
+const fadeInUp = {
+  initial: { opacity: 0, y: 20 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-100px" },
+  transition: { duration: 0.5 },
+};
+
+const staggerContainer = {
+  initial: { opacity: 0 },
+  whileInView: { opacity: 1 },
+  viewport: { once: true, margin: "-100px" },
+  transition: { staggerChildren: 0.1 },
+};
+
+export default function Home() {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  // Handle scroll events for navbar and active section
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+
+      // Find active section
+      const sections = ["features", "modes", "notes", "analytics", "pricing", "faqs"];
+      let current = "";
+      
+      for (const section of sections) {
+        const el = document.getElementById(section);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 150 && rect.bottom >= 150) {
+            current = section;
+            break;
+          }
+        }
+      }
+      setActiveSection(current);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const scrollTo = (id: string) => {
+    setMobileMenuOpen(false);
+    const el = document.getElementById(id);
+    if (el) {
+      const offset = 80; // Navbar height
+      const bodyRect = document.body.getBoundingClientRect().top;
+      const elementRect = el.getBoundingClientRect().top;
+      const elementPosition = elementRect - bodyRect;
+      const offsetPosition = elementPosition - offset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth"
+      });
+    }
+  };
+
+  const navItems = [
+    { label: "Features", id: "features" },
+    { label: "Exam Modes", id: "modes" },
+    { label: "Notes + AI Topics", id: "notes" },
+    { label: "Analytics", id: "analytics" },
+    { label: "Pricing", id: "pricing" },
+    { label: "FAQs", id: "faqs" },
+  ];
+
+  return (
+    <div className="min-h-screen bg-background font-sans text-foreground selection:bg-primary selection:text-white">
+      {/* NAVIGATION */}
+      <nav
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          isScrolled ? "bg-white/90 backdrop-blur-md shadow-sm border-b border-gray-100" : "bg-transparent"
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-20">
+            {/* Logo */}
+            <div className="flex-shrink-0 flex items-center cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+              <span className="font-heading font-extrabold text-2xl tracking-tight text-primary">SYAN</span>
+              <span className="font-heading font-extrabold text-2xl tracking-tight text-foreground ml-1">EXAMS</span>
+              <div className="w-2 h-2 rounded-full bg-secondary ml-1 mt-3"></div>
+            </div>
+
+            {/* Desktop Menu */}
+            <div className="hidden md:flex items-center space-x-8">
+              {navItems.map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => scrollTo(item.id)}
+                  className={`text-sm font-medium transition-colors relative ${
+                    activeSection === item.id ? "text-primary" : "text-foreground/80 hover:text-primary"
+                  }`}
+                  data-testid={`nav-${item.id}`}
+                >
+                  {item.label}
+                  {activeSection === item.id && (
+                    <motion.div
+                      layoutId="active-nav"
+                      className="absolute -bottom-1 left-0 right-0 h-0.5 bg-primary rounded-full flex justify-center"
+                    >
+                      <div className="absolute -bottom-1 w-1.5 h-1.5 rounded-full bg-secondary"></div>
+                    </motion.div>
+                  )}
+                </button>
+              ))}
+            </div>
+
+            {/* CTAs */}
+            <div className="hidden md:flex items-center space-x-4">
+              <Link href="/login">
+                <a className="text-sm font-semibold text-primary px-5 py-2.5 rounded-full border border-primary/30 hover:border-primary hover:bg-primary/5 transition-all" data-testid="nav-login">
+                  Login
+                </a>
+              </Link>
+              <Link href="/start">
+                <a className="text-sm font-semibold text-white bg-secondary px-6 py-2.5 rounded-full hover:bg-secondary/90 hover:shadow-lg hover:shadow-secondary/20 transition-all" data-testid="nav-start">
+                  Start Free
+                </a>
+              </Link>
+            </div>
+
+            {/* Mobile menu button */}
+            <div className="md:hidden flex items-center">
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="text-foreground p-2"
+                data-testid="nav-mobile-toggle"
+              >
+                {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile Menu Dropdown */}
+        {mobileMenuOpen && (
+          <motion.div 
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            className="md:hidden bg-white border-b border-gray-100 px-4 pt-2 pb-6 space-y-4"
+          >
+            {navItems.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => scrollTo(item.id)}
+                className="block w-full text-left py-3 text-base font-medium text-foreground hover:text-primary"
+              >
+                {item.label}
+              </button>
+            ))}
+            <div className="pt-4 flex flex-col gap-3">
+              <Link href="/login">
+                <a className="w-full text-center text-sm font-semibold text-primary py-3 rounded-xl border border-primary/30">
+                  Login
+                </a>
+              </Link>
+              <Link href="/start">
+                <a className="w-full text-center text-sm font-semibold text-white bg-secondary py-3 rounded-xl shadow-md">
+                  Start Free
+                </a>
+              </Link>
+            </div>
+          </motion.div>
+        )}
+      </nav>
+
+      {/* Floating Back to Top */}
+      {isScrolled && (
+        <motion.button
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.8 }}
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          className="fixed bottom-6 right-6 z-50 w-12 h-12 bg-primary rounded-full flex items-center justify-center shadow-lg shadow-primary/30 hover:bg-primary/90 transition-all group"
+          data-testid="btn-back-to-top"
+        >
+          <ArrowUp className="text-secondary group-hover:-translate-y-1 transition-transform" size={20} strokeWidth={3} />
+        </motion.button>
+      )}
+
+      {/* SECTION 1: HERO */}
+      <section className="pt-32 pb-20 md:pt-40 md:pb-32 overflow-hidden relative">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[100px] -z-10 pointer-events-none"></div>
+        
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+            
+            {/* Left Content */}
+            <motion.div 
+              initial={{ opacity: 0, x: -30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6 }}
+              className="max-w-2xl"
+            >
+              <div className="inline-flex items-center rounded-full border border-gray-200 bg-white/50 px-3 py-1 mb-6 shadow-sm backdrop-blur-sm">
+                <span className="flex h-2 w-2 rounded-full bg-primary mr-2"></span>
+                <span className="text-xs font-semibold text-foreground/80 tracking-wide uppercase">
+                  For FCPS • MBBS • USMLE • MRCP • AMC • NRE
+                </span>
+              </div>
+              
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-foreground leading-[1.1] mb-6">
+                <span className="text-primary">SYAN EXAMS</span> — Your Complete Medical Exam Prep System
+              </h1>
+              
+              <p className="text-lg md:text-xl text-foreground/70 mb-8 max-w-lg leading-relaxed">
+                Practice high-quality MCQs, learn from high-yield notes, get smart explanations, and track progress with powerful analytics.
+              </p>
+              
+              <div className="flex flex-col sm:flex-row gap-4 mb-12">
+                <Link href="/start">
+                  <a className="inline-flex justify-center items-center px-8 py-4 rounded-full text-white bg-secondary font-bold text-lg hover:bg-secondary/90 hover:shadow-xl hover:shadow-secondary/20 transition-all hover:-translate-y-0.5" data-testid="hero-start">
+                    Start Free Practice
+                  </a>
+                </Link>
+                <button 
+                  onClick={() => scrollTo("pricing")}
+                  className="inline-flex justify-center items-center px-8 py-4 rounded-full text-primary border-2 border-primary/20 font-bold text-lg hover:border-primary hover:bg-primary/5 transition-all"
+                  data-testid="hero-pricing"
+                >
+                  View Plans
+                </button>
+              </div>
+              
+              {/* Trust micro-stats */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                {[
+                  { icon: Target, label: "Thousands of MCQs" },
+                  { icon: BookOpen, label: "High-Yield Notes" },
+                  { icon: Sparkles, label: "AI Topic Boost" },
+                  { icon: BarChart3, label: "Detailed Analytics" }
+                ].map((stat, i) => (
+                  <div key={i} className="flex flex-col items-center sm:items-start space-y-2 p-3 rounded-2xl bg-white border border-gray-100 shadow-sm">
+                    <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                      <stat.icon size={16} />
+                    </div>
+                    <span className="text-xs font-semibold text-foreground/80 text-center sm:text-left">{stat.label}</span>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* Right Visual */}
+            <motion.div 
+              initial={{ opacity: 0, x: 30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="relative lg:h-[600px] flex items-center justify-center"
+            >
+              <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 to-secondary/10 rounded-[40px] transform rotate-3 scale-105 -z-10"></div>
+              <img 
+                src={dashboardImg} 
+                alt="Student Dashboard Mockup" 
+                className="w-full max-w-lg object-contain drop-shadow-2xl rounded-3xl border border-white/20"
+                data-testid="img-dashboard-mockup"
+              />
+              
+              {/* Floating accents */}
+              <div className="absolute -top-6 -right-6 w-24 h-24 bg-secondary/10 rounded-full blur-xl"></div>
+              <div className="absolute -bottom-8 -left-8 w-32 h-32 bg-primary/20 rounded-full blur-2xl"></div>
+            </motion.div>
+            
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 2: FEATURES */}
+      <section id="features" className="py-24 bg-gray-50/50 relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div 
+            {...fadeInUp}
+            className="text-center max-w-3xl mx-auto mb-16"
+          >
+            <h2 className="text-3xl md:text-4xl font-heading font-bold mb-4">Everything students need to score higher</h2>
+            <p className="text-lg text-foreground/60">A complete ecosystem designed to optimize your medical exam preparation.</p>
+          </motion.div>
+
+          <motion.div 
+            variants={staggerContainer}
+            initial="initial"
+            whileInView="whileInView"
+            viewport={{ once: true, margin: "-50px" }}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+          >
+            {[
+              { icon: Layers, title: "Exam-Specific MCQ Banks", desc: "Curated for FCPS, MBBS, USMLE, MRCP, AMC, & NRE patterns." },
+              { icon: BookOpen, title: "High-Yield Notes", desc: "Short, exam-focused materials for incredibly fast revision." },
+              { icon: BrainCircuit, title: "Smart Explanations", desc: "Clear, stepwise reasoning why options are correct or incorrect." },
+              { icon: Sparkles, title: "AI Topic Notes", desc: "AI-assisted topic summaries & key points for quick mastery." },
+              { icon: Target, title: "Topic-wise Practice", desc: "Learn system by system, or module by module for targeted prep." },
+              { icon: Flame, title: "Difficulty Levels", desc: "Progress from Beginner to Advanced / FCPS-style questions." },
+              { icon: Activity, title: "Performance Analytics", desc: "Track weak areas, accuracy, time spent, and overall progress." },
+              { icon: Bookmark, title: "Bookmarks + Mistake Bank", desc: "Save weak questions & auto-compile mistakes for targeted revision." },
+            ].map((feature, i) => (
+              <motion.div 
+                key={i}
+                variants={fadeInUp}
+                className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all group relative overflow-hidden"
+                data-testid={`card-feature-${i}`}
+              >
+                <div className="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-primary/5 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div className="absolute -left-[1px] top-1/2 -translate-y-1/2 w-[3px] h-0 bg-secondary group-hover:h-12 transition-all duration-300 rounded-r"></div>
+                
+                <div className="w-12 h-12 rounded-xl bg-primary/5 border border-primary/10 flex items-center justify-center text-primary mb-5 group-hover:bg-primary group-hover:text-white transition-colors">
+                  <feature.icon size={24} />
+                </div>
+                <h3 className="text-xl font-heading font-bold mb-2">{feature.title}</h3>
+                <p className="text-foreground/60 text-sm leading-relaxed">{feature.desc}</p>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* SECTION 3: EXAM MODES */}
+      <section id="modes" className="py-24 bg-white relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+            <motion.div {...fadeInUp} className="max-w-2xl">
+              <h2 className="text-3xl md:text-4xl font-heading font-bold mb-4">Choose how you want to practice</h2>
+              <p className="text-lg text-foreground/60">Different stages of prep require different approaches. We've got you covered.</p>
+            </motion.div>
+            
+            {/* Mock Segmented Control */}
+            <motion.div 
+              {...fadeInUp}
+              className="inline-flex bg-gray-100 p-1 rounded-full text-sm font-medium"
+            >
+              {['Practice', 'Mock', 'Topic', 'Revision'].map((tab, i) => (
+                <div 
+                  key={tab}
+                  className={`px-4 py-2 rounded-full cursor-pointer transition-colors ${i === 0 ? 'bg-white shadow-sm text-primary' : 'text-foreground/60 hover:text-foreground'}`}
+                >
+                  {tab}
+                </div>
+              ))}
+            </motion.div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {[
+              { 
+                id: "Practice Mode", 
+                icon: PlayCircle, 
+                desc: "Instant explanation toggle. Learn while you solve at your own pace.",
+                color: "bg-blue-500",
+                preview: "Toggle explanations instantly"
+              },
+              { 
+                id: "Timed Mock Exam", 
+                icon: Clock, 
+                desc: "Exam timer, full-length simulation. Get your score & rank.",
+                color: "bg-secondary",
+                preview: "02:45:10 remaining"
+              },
+              { 
+                id: "Topic Test", 
+                icon: Layers, 
+                desc: "Select specific topics for quick tests and targeted revision.",
+                color: "bg-purple-500",
+                preview: "Cardiology • 25 MCQs"
+              },
+              { 
+                id: "Revision Mode", 
+                icon: RotateCcw, 
+                desc: "Re-attempt wrong & bookmarked questions to improve weak areas.",
+                color: "bg-primary",
+                preview: "Reviewing 42 mistakes"
+              },
+            ].map((mode, i) => (
+              <motion.div 
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ delay: i * 0.1, duration: 0.5 }}
+                className="group flex flex-col p-8 rounded-3xl bg-white border border-gray-100 shadow-sm hover:shadow-xl hover:shadow-primary/5 transition-all"
+                data-testid={`card-mode-${i}`}
+              >
+                <div className="flex items-start justify-between mb-8">
+                  <div>
+                    <div className="w-14 h-14 rounded-2xl bg-gray-50 flex items-center justify-center text-foreground mb-4 group-hover:scale-110 transition-transform">
+                      <mode.icon size={28} className="text-primary" />
+                    </div>
+                    <h3 className="text-2xl font-heading font-bold">{mode.id}</h3>
+                  </div>
+                  
+                  {/* Mini UI Preview Badge */}
+                  <div className="hidden sm:flex items-center px-4 py-2 rounded-full bg-gray-50 border border-gray-100 text-xs font-semibold text-foreground/70">
+                    <span className={`w-2 h-2 rounded-full ${mode.color} mr-2`}></span>
+                    {mode.preview}
+                  </div>
+                </div>
+                
+                <p className="text-foreground/70 text-lg leading-relaxed mt-auto">{mode.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 4: NOTES + AI TOPICS */}
+      <section id="notes" className="py-24 bg-primary/5 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-1/2 h-full bg-primary/10 rounded-l-[100px] -z-10"></div>
+        
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            
+            <motion.div {...fadeInUp}>
+              <h2 className="text-3xl md:text-4xl font-heading font-bold mb-6">High-Yield Notes + <span className="text-primary">AI Topic Boost</span></h2>
+              <p className="text-lg text-foreground/70 mb-10">Faster revision, better retention. Get straight to the exam-focused key points without wasting time on fluff.</p>
+              
+              <div className="space-y-4 mb-10">
+                {[
+                  { title: "High-Yield Notes", desc: "Manually curated, highly accurate study material." },
+                  { title: "AI Topic Notes", desc: "AI-assisted intelligent summaries of complex topics." },
+                  { title: "Quick Revision Sheets", desc: "Bullet points, mnemonics, and comparative tables." }
+                ].map((item, i) => (
+                  <div key={i} className="flex p-4 bg-white rounded-2xl shadow-sm border border-gray-100">
+                    <div className="mr-4 mt-1 w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                      <CheckCircle2 size={14} className="text-primary" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-lg">{item.title}</h4>
+                      <p className="text-foreground/60 text-sm">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              
+              <Link href="/notes">
+                <a className="inline-flex items-center px-6 py-3 rounded-full text-primary border-2 border-primary font-bold hover:bg-primary hover:text-white transition-all group" data-testid="btn-explore-notes">
+                  Explore Notes
+                  <ChevronRight size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />
+                </a>
+              </Link>
+            </motion.div>
+
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="relative"
+            >
+              <img 
+                src={notesImg} 
+                alt="Topic Notes Viewer Mockup" 
+                className="w-full object-contain drop-shadow-2xl rounded-2xl border border-white/40"
+                data-testid="img-notes-mockup"
+              />
+              {/* Decorative buttons on mockup image to simulate UI */}
+              <div className="absolute top-4 right-4 flex space-x-2">
+                 <div className="w-8 h-8 rounded-full bg-white shadow-md flex items-center justify-center text-primary"><Bookmark size={14} /></div>
+                 <div className="w-8 h-8 rounded-full bg-white shadow-md flex items-center justify-center text-primary"><Download size={14} /></div>
+              </div>
+            </motion.div>
+            
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 5: ANALYTICS */}
+      <section id="analytics" className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div {...fadeInUp} className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-3xl md:text-4xl font-heading font-bold mb-4">Your progress, explained clearly</h2>
+            <p className="text-lg text-foreground/60">Stop guessing. Know exactly what to study next with our powerful analytics engine.</p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+            
+            {/* Cards Grid */}
+            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <motion.div 
+                {...fadeInUp}
+                className="bg-gray-50 rounded-3xl p-6 border border-gray-100"
+              >
+                <h4 className="font-bold mb-4 flex items-center"><Activity className="mr-2 text-secondary" size={20}/> Weak Topic Heatmap</h4>
+                <div className="grid grid-cols-4 gap-2 h-32">
+                  {/* Fake heatmap tiles */}
+                  {[...Array(16)].map((_, i) => (
+                    <div key={i} className={`rounded-md ${['bg-red-400', 'bg-orange-300', 'bg-green-400', 'bg-teal-400', 'bg-gray-200'][Math.floor(Math.random() * 5)]} opacity-80`}></div>
+                  ))}
+                </div>
+              </motion.div>
+
+              <div className="grid grid-rows-2 gap-6">
+                 <motion.div 
+                  initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }}
+                  className="bg-gray-50 rounded-3xl p-6 border border-gray-100 flex flex-col justify-center"
+                 >
+                    <h4 className="font-bold mb-2 flex items-center"><BarChart3 className="mr-2 text-primary" size={20}/> Accuracy Trends</h4>
+                    <div className="h-12 w-full border-b-2 border-l-2 border-gray-200 relative">
+                      <svg className="w-full h-full" viewBox="0 0 100 40" preserveAspectRatio="none">
+                        <polyline points="0,35 20,25 40,30 60,15 80,20 100,5" fill="none" stroke="currentColor" strokeWidth="2" className="text-primary" />
+                      </svg>
+                    </div>
+                 </motion.div>
+
+                 <motion.div 
+                  initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}
+                  className="bg-gray-50 rounded-3xl p-6 border border-gray-100"
+                 >
+                    <h4 className="font-bold mb-3 flex items-center"><Layers className="mr-2 text-purple-500" size={20}/> Difficulty Breakdown</h4>
+                    <div className="flex h-4 w-full rounded-full overflow-hidden">
+                       <div className="bg-green-400 w-1/2"></div>
+                       <div className="bg-orange-400 w-1/3"></div>
+                       <div className="bg-red-400 w-1/6"></div>
+                    </div>
+                    <div className="flex justify-between mt-2 text-xs text-foreground/60 font-medium">
+                      <span>Easy (50%)</span>
+                      <span>Med (33%)</span>
+                      <span>Hard (17%)</span>
+                    </div>
+                 </motion.div>
+              </div>
+            </div>
+
+            {/* List */}
+            <motion.div 
+              {...fadeInUp} transition={{ delay: 0.3 }}
+              className="lg:col-span-4 flex flex-col justify-center"
+            >
+              <ul className="space-y-4 mb-8">
+                {[
+                  "Accuracy by topic & system",
+                  "Time per question analysis",
+                  "Improvement over weeks",
+                  "Detailed strength/weakness map",
+                  "Personalized revision suggestions"
+                ].map((item, i) => (
+                  <li key={i} className="flex items-center text-foreground/80 font-medium">
+                    <div className="w-1.5 h-1.5 rounded-full bg-secondary mr-3 shrink-0"></div>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              
+              <Link href="/analytics">
+                <a className="inline-flex justify-center items-center px-6 py-3 rounded-full text-white bg-secondary font-bold hover:bg-secondary/90 transition-all w-fit" data-testid="btn-see-analytics">
+                  See My Analytics
+                </a>
+              </Link>
+            </motion.div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 6: SOCIAL PROOF */}
+      <section className="py-24 bg-gray-50/50 border-y border-gray-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <motion.div {...fadeInUp} className="mb-12">
+            <h2 className="text-3xl font-heading font-bold mb-4">Built for serious exam prep</h2>
+            <p className="text-foreground/60 font-medium tracking-wide text-sm uppercase">
+              USED BY STUDENTS PREPARING FOR FCPS, MBBS, USMLE, MRCP, AMC, NRE
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              { quote: "Explanations are crisp and exam-focused. It cut my revision time in half.", exam: "FCPS Part 1 Candidate" },
+              { quote: "Analytics helped me find weak topics I didn't even know I had. Extremely precise.", exam: "USMLE Step 1 Student" },
+              { quote: "Mock mode feels exactly like real exam pressure. Best practice interface I've used.", exam: "MRCP Candidate" }
+            ].map((testimonial, i) => (
+              <motion.div 
+                key={i}
+                initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
+                className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 text-left"
+              >
+                <div className="flex text-secondary mb-4">
+                  {[...Array(5)].map((_, j) => <Award key={j} size={16} fill="currentColor" className="mr-1" />)}
+                </div>
+                <p className="text-lg font-medium text-foreground mb-6 leading-relaxed">"{testimonial.quote}"</p>
+                <div className="flex items-center">
+                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold mr-3">
+                    {testimonial.exam.charAt(0)}
+                  </div>
+                  <span className="text-sm font-semibold text-foreground/60">{testimonial.exam}</span>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 7: PRICING */}
+      <section id="pricing" className="py-24 bg-white relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div {...fadeInUp} className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-3xl md:text-4xl font-heading font-bold mb-4">Simple plans for every student</h2>
+            <p className="text-lg text-foreground/60">Choose the duration that fits your exam timeline.</p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto items-center">
+            {[
+              { title: "3 MONTH PLAN", subtitle: "Quick Prep", highlight: false },
+              { title: "6 MONTH PLAN", subtitle: "Standard Prep", highlight: true },
+              { title: "1 YEAR PLAN", subtitle: "Most Complete", highlight: false },
+            ].map((plan, i) => (
+              <motion.div 
+                key={i}
+                initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
+                className={`relative flex flex-col bg-white rounded-3xl p-8 border-2 transition-all ${plan.highlight ? 'border-primary shadow-xl scale-105 z-10' : 'border-gray-100 shadow-sm hover:border-gray-200'}`}
+                data-testid={`card-pricing-${i}`}
+              >
+                {plan.highlight && (
+                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-secondary text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider shadow-md">
+                    Best Value
+                  </div>
+                )}
+                
+                <div className="text-center mb-8 border-b border-gray-100 pb-8">
+                  <h3 className="font-heading font-extrabold text-2xl text-foreground">{plan.title}</h3>
+                  <p className="text-foreground/60 text-sm font-medium mt-1">{plan.subtitle}</p>
+                </div>
+
+                <ul className="space-y-4 mb-8 flex-grow">
+                  {[
+                    "Full access to MCQs (exam-specific)",
+                    "High-yield notes",
+                    "AI topic notes",
+                    "Mock exams + modes",
+                    "Analytics dashboard",
+                    "Bookmarks + mistake bank"
+                  ].map((feature, j) => (
+                    <li key={j} className="flex items-start text-sm font-medium text-foreground/80">
+                      <CheckCircle2 size={18} className="text-primary mr-3 shrink-0 mt-0.5" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+
+                <button 
+                  className={`w-full py-4 rounded-xl font-bold transition-all ${plan.highlight ? 'bg-secondary text-white hover:bg-secondary/90 shadow-lg shadow-secondary/20' : 'border-2 border-primary/20 text-primary hover:border-primary hover:bg-primary/5'}`}
+                  data-testid={`btn-choose-plan-${i}`}
+                >
+                  Choose {plan.title.split(' ')[0]} Months
+                </button>
+              </motion.div>
+            ))}
+          </div>
+          
+          <div className="text-center mt-10 text-sm font-medium text-foreground/50">
+            Cancel anytime. Upgrade anytime.
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 8: FAQs */}
+      <section id="faqs" className="py-24 bg-gray-50/50">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div {...fadeInUp} className="text-center mb-12">
+            <h2 className="text-3xl font-heading font-bold mb-4">Frequently Asked Questions</h2>
+          </motion.div>
+
+          <motion.div {...fadeInUp} className="bg-white rounded-2xl p-2 md:p-6 border border-gray-100 shadow-sm">
+            <Accordion type="single" collapsible className="w-full">
+              {[
+                { q: "Which exams do you support?", a: "We currently support targeted preparation for FCPS, MBBS, USMLE, MRCP, AMC, and NRE with specific patterns for each." },
+                { q: "Do I get explanations for every MCQ?", a: "Yes, every single question features a detailed, step-by-step explanation detailing why the correct answer is right, and why the others are wrong." },
+                { q: "Are notes included in all plans?", a: "Yes! High-yield notes and AI-assisted topic notes are included across all subscription durations." },
+                { q: "What is AI Topic Notes?", a: "Our AI processes vast amounts of medical literature to provide you with concise, easy-to-read, and highly testable bullet points for rapid revision." },
+                { q: "Can I practice by topic and difficulty?", a: "Absolutely. You can filter questions by system, module, or specific topic, and choose between Beginner, Intermediate, or Advanced difficulty levels." },
+                { q: "Do you have full-length mock exams?", a: "Yes, our 'Timed Mock Exam' mode simulates the exact format, timer, and pressure of the real exams." },
+                { q: "How do analytics help me improve?", a: "Our analytics track your accuracy over time, identify your weakest subjects in a heatmap, and suggest specifically what you should revise next." },
+              ].map((faq, i) => (
+                <AccordionItem key={i} value={`item-${i}`} className="border-b border-gray-100 last:border-0">
+                  <AccordionTrigger className="text-left font-semibold text-foreground hover:text-primary transition-colors py-4">
+                    {faq.q}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-foreground/70 leading-relaxed pb-4">
+                    {faq.a}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* SECTION 9: FOOTER */}
+      <footer className="bg-foreground text-white py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12 border-b border-white/10 pb-12">
+            
+            <div className="col-span-1 md:col-span-2">
+              <div className="flex items-center mb-4">
+                <span className="font-heading font-extrabold text-2xl tracking-tight text-primary">SYAN</span>
+                <span className="font-heading font-extrabold text-2xl tracking-tight text-white ml-1">EXAMS</span>
+                <div className="w-2 h-2 rounded-full bg-secondary ml-1 mt-3"></div>
+              </div>
+              <p className="text-white/60 text-lg mb-6">Practice. Learn. Improve.</p>
+              <div className="flex space-x-4">
+                <Link href="/login">
+                  <a className="text-sm font-semibold text-white px-6 py-2.5 rounded-full border border-white/20 hover:bg-white/10 transition-all">
+                    Login
+                  </a>
+                </Link>
+                <Link href="/start">
+                  <a className="text-sm font-semibold text-white bg-secondary px-6 py-2.5 rounded-full hover:bg-secondary/90 transition-all">
+                    Start Free
+                  </a>
+                </Link>
+              </div>
+            </div>
+
+            <div>
+              <h4 className="font-bold text-lg mb-6">Product</h4>
+              <ul className="space-y-3">
+                {['Features', 'Exam Modes', 'Notes', 'Analytics', 'Pricing'].map((item) => (
+                  <li key={item}>
+                    <button onClick={() => scrollTo(item.toLowerCase().split(' ')[0])} className="text-white/60 hover:text-primary transition-colors text-sm">
+                      {item}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="font-bold text-lg mb-6">Support & Legal</h4>
+              <ul className="space-y-3">
+                <li><a href="#" className="text-white/60 hover:text-primary transition-colors text-sm">Contact Us</a></li>
+                <li><button onClick={() => scrollTo('faqs')} className="text-white/60 hover:text-primary transition-colors text-sm">FAQs</button></li>
+                <li><a href="#" className="text-white/60 hover:text-primary transition-colors text-sm">Terms of Service</a></li>
+                <li><a href="#" className="text-white/60 hover:text-primary transition-colors text-sm">Privacy Policy</a></li>
+              </ul>
+            </div>
+
+          </div>
+          
+          <div className="text-center text-white/40 text-sm">
+            &copy; {new Date().getFullYear()} SYAN EXAMS. All rights reserved.
+          </div>
+        </div>
+      </footer>
+
+    </div>
+  );
+}
