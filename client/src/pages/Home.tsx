@@ -271,7 +271,7 @@ export default function Home() {
                 </span>
               </div>
               
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-foreground leading-[1.1] mb-6">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-foreground leading-[1.1] bg-[#ad584512] mt-[11px] mb-[11px] pt-[3px] pb-[3px]">
                 <span className="text-primary">SYAN EXAMS</span> — Your Complete Medical Exam Prep System
               </h1>
               
